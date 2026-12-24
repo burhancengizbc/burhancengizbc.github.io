@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tıbbi İstatistik Çalışma Raporu</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --ok: #16a34a;
+      --ok-soft: #f0fdf4;
+      --bad: #dc2626;
+      --bad-soft: #fef2f2;
+      --warn: #d97706;
+      --warn-soft: #fffbeb;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 4px 14px rgba(15, 23, 42, 0.04);
+      --radius: 14px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f172a;
+        --surface: #1e293b;
+        --surface-2: #0f172a;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #334155;
+        --primary: #60a5fa;
+        --primary-soft: rgba(59, 130, 246, 0.16);
+        --ok: #4ade80;
+        --ok-soft: rgba(34, 197, 94, 0.14);
+        --bad: #f87171;
+        --bad-soft: rgba(239, 68, 68, 0.14);
+        --warn: #fbbf24;
+        --warn-soft: rgba(245, 158, 11, 0.14);
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .title-group h1 {
+      margin: 0;
+      font-size: 1.65rem;
+      letter-spacing: -0.02em;
+    }
+
+    .title-group p {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button, .file-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s, border-color 0.15s, transform 0.05s;
+    }
+
+    button:hover, .file-btn:hover {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    button.primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    button.primary:hover {
+      filter: brightness(1.06);
+      background: var(--primary);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .kpi .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .kpi .value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-top: 4px;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi .sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .kpi.ok .value { color: var(--ok); }
+    .kpi.bad .value { color: var(--bad); }
+    .kpi.warn .value { color: var(--warn); }
+    .kpi.primary .value { color: var(--primary); }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 22px;
+    }
+
+    .grid-2 .card {
+      margin-bottom: 0;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Donut + legend */
+    .donut-wrap {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .legend {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    /* Modules */
+    .module-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 10px;
+    }
+
+    .module-card {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .module-name {
+      font-weight: 700;
+      font-size: 0.98rem;
+    }
+
+    .module-card select {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    /* Unit bars */
+    .unit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .unit-row {
+      display: grid;
+      grid-template-columns: 90px 1fr 78px;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .bar-track {
+      height: 12px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+    }
+
+    .bar-seg.ok { background: var(--ok); }
+    .bar-seg.bad { background: var(--bad); }
+    .bar-seg.warn { background: var(--warn); }
+
+    .unit-stat {
+      text-align: right;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.82rem;
+    }
+
+    /* Controls & Table */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .controls input[type="search"],
+    .controls select {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+    }
+
+    .controls input[type="search"] {
+      flex: 1 1 220px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 600;
+      font-size: 0.82rem;
+      user-select: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    th:hover { color: var(--text); }
+
+    tr:last-child td { border-bottom: none; }
+
+    tbody tr:hover {
+      background: var(--surface-2);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .badge.ok { background: var(--ok-soft); color: var(--ok); }
+    .badge.bad { background: var(--bad-soft); color: var(--bad); }
+    .badge.warn { background: var(--warn-soft); color: var(--warn); }
+
+    .ans-pill {
+      display: inline-block;
+      min-width: 26px;
+      text-align: center;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.84rem;
+      text-transform: uppercase;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 24px;
+    }
+
+    @media print {
+      .actions, .controls, footer { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .card, .kpi { box-shadow: none; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="title-group">
+        <h1>Tıbbi İstatistik Çalışma Raporu</h1>
+        <p id="subtitle">Kaynak: tibbi-istatistik-calisma-raporu.csv • Yerel ve çevrimdışı çalışır</p>
+      </div>
+      <div class="actions">
+        <a class="file-btn" href="index.html" style="text-decoration:none;">← Ana Sayfa</a>
+        <label class="file-btn" for="csvInput">CSV Yükle</label>
+        <input id="csvInput" type="file" accept=".csv,text/csv" />
+        <button id="exportBtn" type="button">CSV İndir</button>
+        <button id="resetBtn" type="button">Sıfırla</button>
+        <button class="primary" type="button" onclick="window.print()">Yazdır</button>
+      </div>
+    </header>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-header">
+          <h2>Genel Dağılım</h2>
+        </div>
+        <div class="donut-wrap" id="donutArea"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Ünite Bazlı Performans</h2>
+        </div>
+        <div class="unit-list" id="unitBars"></div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Bölüm / Konu İlerlemesi</h2>
+        <span class="muted">Durum değişiklikleri tarayıcınızda (localStorage) otomatik saklanır</span>
+      </div>
+      <div class="module-grid" id="moduleGrid"></div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Soru Sonuçları</h2>
+        <span class="muted" id="rowCount"></span>
+      </div>
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="Konu veya soru no ara..." />
+        <select id="unitFilter">
+          <option value="ALL">Tüm Üniteler</option>
+        </select>
+        <select id="resultFilter">
+          <option value="ALL">Tüm Sonuçlar</option>
+          <option value="Doğru">Doğru</option>
+          <option value="Yanlış">Yanlış</option>
+          <option value="Çözülmedi">Çözülmedi</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="num">Soru No ↕</th>
+              <th data-sort="Konu">Konu ↕</th>
+              <th data-sort="Kullanıcı Yanıtı">Kullanıcı Yanıtı ↕</th>
+              <th data-sort="Doğru Yanıt">Doğru Yanıt ↕</th>
+              <th data-sort="Sonuç">Sonuç ↕</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Bu sayfa tamamen yerel olarak çalışır; herhangi bir sunucuya veri göndermez.
+    </footer>
+  </div>
+
+  <script>
+    const DEFAULT_MODULES = [{"Bölüm / Konu": "M1", "Durum": "Bekliyor"}, {"Bölüm / Konu": "M2", "Durum": "Bekliyor"}, {"Bölüm / Konu": "M3", "Durum": "Bekliyor"}, {"Bölüm / Konu": "M4", "Durum": "Bekliyor"}, {"Bölüm / Konu": "M5", "Durum": "Bekliyor"}, {"Bölüm / Konu": "M6", "Durum": "Bekliyor"}];
+    const DEFAULT_QUESTIONS = [{"Soru No": "1", "Konu": "Ünite 1 • Kendimizi Sınayalım 1", "Kullanıcı Yanıtı": "b", "Doğru Yanıt": "b", "Sonuç": "Doğru"}, {"Soru No": "2", "Konu": "Ünite 1 • Kendimizi Sınayalım 2", "Kullanıcı Yanıtı": "c", "Doğru Yanıt": "c", "Sonuç": "Doğru"}, {"Soru No": "3", "Konu": "Ünite 1 • Kendimizi Sınayalım 3", "Kullanıcı Yanıtı": "d", "Doğru Yanıt": "d", "Sonuç": "Doğru"}, {"Soru No": "4", "Konu": "Ünite 1 • Kendimizi Sınayalım 4", "Kullanıcı Yanıtı": "Boş", "Doğru Yanıt": "a", "Sonuç": "Çözülmedi"}, {"Soru No": "5", "Konu": "Ünite 1 • Kendimizi Sınayalım 5", "Kullanıcı Yanıtı": "b", "Doğru Yanıt": "b", "Sonuç": "Doğru"}, {"Soru No": "6", "Konu": "Ünite 1 • Kendimizi Sınayalım 6", "Kullanıcı Yanıtı": "c", "Doğru Yanıt": "e", "Sonuç": "Yanlış"}, {"Soru No": "7", "Konu": "Ünite 1 • Kendimizi Sınayalım 7", "Kullanıcı Yanıtı": "c", "Doğru Yanıt": "e", "Sonuç": "Yanlış"}, {"Soru No": "8", "Konu": "Ünite 1 • Kendimizi Sınayalım 8", "Kullanıcı Yanıtı": "e", "Doğru Yanıt": "a", "Sonuç": "Yanlış"}, {"Soru No": "9", "Konu": "Ünite 1 • Kendimizi Sınayalım 9", "Kullanıcı Yanıtı": "c", "Doğru Yanıt": "a", "Sonuç": "Yanlış"}, {"Soru No": "10", "Konu": "Ünite 1 • Kendimizi Sınayalım 10", "Kullanıcı Yanıtı": "e", "Doğru Yanıt": "d", "Sonuç": "Yanlış"}, {"Soru No": "11", "Konu": "Ünite 2 • Derleme ve Sağlık Verisi", "Kullanıcı Yanıtı": "a", "Doğru Yanıt": "c", "Sonuç": "Yanlış"}, {"Soru No": "12", "Konu": "Ünite 3 • Değişkenlik Ölçüleri", "Kullanıcı Yanıtı": "b", "Doğru Yanıt": "d", "Sonuç": "Yanlış"}, {"Soru No": "13", "Konu": "Ünite 4 • Sağlık İstatistikleri", "Kullanıcı Yanıtı": "d", "Doğru Yanıt": "a", "Sonuç": "Yanlış"}, {"Soru No": "14", "Konu": "Ünite 6 • Sistematik Örnekleme", "Kullanıcı Yanıtı": "e", "Doğru Yanıt": "b", "Sonuç": "Yanlış"}, {"Soru No": "15", "Konu": "Ünite 7 • Hipotez Testleri", "Kullanıcı Yanıtı": "e", "Doğru Yanıt": "d", "Sonuç": "Yanlış"}];
+    const STORAGE_KEY = "tibbi_istatistik_rapor_state_v1";
+
+    let state = loadState();
+    let sortKey = "num";
+    let sortAsc = true;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.modules) && Array.isArray(parsed.questions)) {
+            return parsed;
+          }
+        }
+      } catch (_) {}
+      return {
+        modules: structuredClone(DEFAULT_MODULES),
+        questions: structuredClone(DEFAULT_QUESTIONS)
+      };
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_) {}
+    }
+
+    function extractUnit(topic) {
+      const m = String(topic || "").match(/Ünite\s*\d+/i);
+      return m ? m[0] : "Diğer";
+    }
+
+    function escapeHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderKPIs() {
+      const total = state.questions.length;
+      const ok = state.questions.filter(q => q["Sonuç"] === "Doğru").length;
+      const bad = state.questions.filter(q => q["Sonuç"] === "Yanlış").length;
+      const empty = state.questions.filter(q => q["Sonuç"] === "Çözülmedi").length;
+      const solved = ok + bad;
+      const pctAll = total ? ((ok / total) * 100).toFixed(1) : "0.0";
+      const pctSolved = solved ? ((ok / solved) * 100).toFixed(1) : "0.0";
+      const doneMods = state.modules.filter(m => m["Durum"] === "Tamamlandı").length;
+
+      document.getElementById("kpiGrid").innerHTML = `
+        <div class="kpi">
+          <div class="label">Toplam Soru</div>
+          <div class="value">${total}</div>
+          <div class="sub">${solved} soru yanıtlandı</div>
+        </div>
+        <div class="kpi ok">
+          <div class="label">Doğru</div>
+          <div class="value">${ok}</div>
+          <div class="sub">Tüm soruların %${pctAll}</div>
+        </div>
+        <div class="kpi bad">
+          <div class="label">Yanlış</div>
+          <div class="value">${bad}</div>
+          <div class="sub">${total ? ((bad / total) * 100).toFixed(1) : "0.0"}% oranı</div>
+        </div>
+        <div class="kpi warn">
+          <div class="label">Çözülmedi</div>
+          <div class="value">${empty}</div>
+          <div class="sub">Boş bırakılan</div>
+        </div>
+        <div class="kpi primary">
+          <div class="label">Başarı Oranı</div>
+          <div class="value">%${pctSolved}</div>
+          <div class="sub">Çözülenler içinde • Modül: ${doneMods}/${state.modules.length}</div>
+        </div>
+      `;
+    }
+
+    function renderDonut() {
+      const total = state.questions.length || 1;
+      const ok = state.questions.filter(q => q["Sonuç"] === "Doğru").length;
+      const bad = state.questions.filter(q => q["Sonuç"] === "Yanlış").length;
+      const empty = state.questions.filter(q => q["Sonuç"] === "Çözülmedi").length;
+
+      const r = 52;
+      const c = 2 * Math.PI * r;
+      const okLen = (ok / total) * c;
+      const badLen = (bad / total) * c;
+      const emptyLen = (empty / total) * c;
+
+      document.getElementById("donutArea").innerHTML = `
+        <svg width="136" height="136" viewBox="0 0 136 136" aria-label="Sonuç dağılım grafiği">
+          <circle cx="68" cy="68" r="${r}" fill="none" stroke="var(--bg)" stroke-width="18"></circle>
+          <circle cx="68" cy="68" r="${r}" fill="none" stroke="var(--ok)" stroke-width="18"
+            stroke-dasharray="${okLen} ${c}" stroke-dashoffset="0" transform="rotate(-90 68 68)"></circle>
+          <circle cx="68" cy="68" r="${r}" fill="none" stroke="var(--bad)" stroke-width="18"
+            stroke-dasharray="${badLen} ${c}" stroke-dashoffset="${-okLen}" transform="rotate(-90 68 68)"></circle>
+          <circle cx="68" cy="68" r="${r}" fill="none" stroke="var(--warn)" stroke-width="18"
+            stroke-dasharray="${emptyLen} ${c}" stroke-dashoffset="${-(okLen + badLen)}" transform="rotate(-90 68 68)"></circle>
+          <text x="68" y="65" text-anchor="middle" fill="var(--text)" font-size="18" font-weight="700">${ok}/${state.questions.length}</text>
+          <text x="68" y="83" text-anchor="middle" fill="var(--muted)" font-size="11">doğru</text>
+        </svg>
+        <div class="legend">
+          <div class="legend-item"><span class="dot" style="background: var(--ok)"></span>Doğru: <strong>${ok}</strong></div>
+          <div class="legend-item"><span class="dot" style="background: var(--bad)"></span>Yanlış: <strong>${bad}</strong></div>
+          <div class="legend-item"><span class="dot" style="background: var(--warn)"></span>Çözülmedi: <strong>${empty}</strong></div>
+        </div>
+      `;
+    }
+
+    function renderUnitBars() {
+      const map = new Map();
+      for (const q of state.questions) {
+        const u = extractUnit(q["Konu"]);
+        if (!map.has(u)) map.set(u, { ok: 0, bad: 0, empty: 0, total: 0 });
+        const entry = map.get(u);
+        entry.total++;
+        if (q["Sonuç"] === "Doğru") entry.ok++;
+        else if (q["Sonuç"] === "Yanlış") entry.bad++;
+        else entry.empty++;
+      }
+
+      const units = Array.from(map.entries()).sort((a, b) => a[0].localeCompare(b[0], "tr", { numeric: true }));
+      document.getElementById("unitBars").innerHTML = units.map(([name, s]) => `
+        <div class="unit-row">
+          <strong>${escapeHtml(name)}</strong>
+          <div class="bar-track" title="Doğru: ${s.ok}, Yanlış: ${s.bad}, Çözülmedi: ${s.empty}">
+            <div class="bar-seg ok" style="width:${(s.ok / s.total) * 100}%"></div>
+            <div class="bar-seg bad" style="width:${(s.bad / s.total) * 100}%"></div>
+            <div class="bar-seg warn" style="width:${(s.empty / s.total) * 100}%"></div>
+          </div>
+          <div class="unit-stat">${s.ok}/${s.total} doğru</div>
+        </div>
+      `).join("");
+
+      const unitFilter = document.getElementById("unitFilter");
+      const current = unitFilter.value;
+      unitFilter.innerHTML = `<option value="ALL">Tüm Üniteler</option>` +
+        units.map(([name]) => `<option value="${escapeHtml(name)}">${escapeHtml(name)}</option>`).join("");
+      if (units.some(([n]) => n === current)) unitFilter.value = current;
+    }
+
+    function renderModules() {
+      const statuses = ["Bekliyor", "Çalışılıyor", "Tamamlandı"];
+      document.getElementById("moduleGrid").innerHTML = state.modules.map((m, idx) => `
+        <div class="module-card">
+          <div class="module-name">${escapeHtml(m["Bölüm / Konu"])}</div>
+          <select data-idx="${idx}" aria-label="${escapeHtml(m["Bölüm / Konu"])} durumu">
+            ${statuses.map(st => `<option value="${st}" ${m["Durum"] === st ? "selected" : ""}>${st}</option>`).join("")}
+          </select>
+        </div>
+      `).join("");
+
+      document.querySelectorAll("#moduleGrid select").forEach(sel => {
+        sel.addEventListener("change", (e) => {
+          const i = Number(e.target.dataset.idx);
+          state.modules[i]["Durum"] = e.target.value;
+          saveState();
+          renderKPIs();
+        });
+      });
+    }
+
+    function renderTable() {
+      const qText = document.getElementById("searchInput").value.trim().toLocaleLowerCase("tr-TR");
+      const unitVal = document.getElementById("unitFilter").value;
+      const resVal = document.getElementById("resultFilter").value;
+
+      let rows = state.questions.filter(q => {
+        if (unitVal !== "ALL" && extractUnit(q["Konu"]) !== unitVal) return false;
+        if (resVal !== "ALL" && q["Sonuç"] !== resVal) return false;
+        if (qText) {
+          const hay = `${q["Soru No"]} ${q["Konu"]} ${q["Kullanıcı Yanıtı"]} ${q["Doğru Yanıt"]} ${q["Sonuç"]}`.toLocaleLowerCase("tr-TR");
+          if (!hay.includes(qText)) return false;
+        }
+        return true;
+      });
+
+      rows.sort((a, b) => {
+        let cmp = 0;
+        if (sortKey === "num") {
+          cmp = Number(a["Soru No"]) - Number(b["Soru No"]);
+        } else {
+          cmp = String(a[sortKey] || "").localeCompare(String(b[sortKey] || ""), "tr");
+        }
+        return sortAsc ? cmp : -cmp;
+      });
+
+      document.getElementById("rowCount").textContent = `${rows.length} / ${state.questions.length} kayıt gösteriliyor`;
+
+      const tbody = document.getElementById("tableBody");
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="empty-state">Filtreye uygun kayıt bulunamadı.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = rows.map(q => {
+        const cls = q["Sonuç"] === "Doğru" ? "ok" : q["Sonuç"] === "Yanlış" ? "bad" : "warn";
+        return `
+          <tr>
+            <td><strong>#${escapeHtml(q["Soru No"])}</strong></td>
+            <td>${escapeHtml(q["Konu"])}</td>
+            <td><span class="ans-pill">${escapeHtml(q["Kullanıcı Yanıtı"])}</span></td>
+            <td><span class="ans-pill">${escapeHtml(q["Doğru Yanıt"])}</span></td>
+            <td><span class="badge ${cls}">${escapeHtml(q["Sonuç"])}</span></td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function parseCsvLine(line) {
+      const out = [];
+      let cur = "";
+      let inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (ch === '"') {
+          if (inQuotes && line[i + 1] === '"') {
+            cur += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (ch === ',' && !inQuotes) {
+          out.push(cur);
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      out.push(cur);
+      return out;
+    }
+
+    function parseSection(lines) {
+      if (!lines.length) return [];
+      const headers = parseCsvLine(lines[0]).map(h => h.trim());
+      return lines.slice(1).filter(l => l.trim()).map(line => {
+        const vals = parseCsvLine(line);
+        const obj = {};
+        headers.forEach((h, i) => obj[h] = (vals[i] ?? "").trim());
+        return obj;
+      });
+    }
+
+    function parseTwoSectionCsv(text) {
+      const clean = text.replace(/^\uFEFF/, "").replace(/\r\n/g, "\n").trim();
+      const blocks = clean.split(/\n\s*\n/).map(b => b.split("\n").filter(l => l.trim())).filter(b => b.length);
+      if (blocks.length < 2) {
+        throw new Error("CSV dosyasında iki bölüm (Bölüm/Konu ve Soru Sonuçları) bulunamadı.");
+      }
+      return {
+        modules: parseSection(blocks[0]),
+        questions: parseSection(blocks[1])
+      };
+    }
+
+    function csvEscape(v) {
+      return `"${String(v ?? "").replace(/"/g, '""')}"`;
+    }
+
+    function renderAll() {
+      renderKPIs();
+      renderDonut();
+      renderUnitBars();
+      renderModules();
+      renderTable();
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderTable);
+    document.getElementById("unitFilter").addEventListener("change", renderTable);
+    document.getElementById("resultFilter").addEventListener("change", renderTable);
+
+    document.querySelectorAll("th[data-sort]").forEach(th => {
+      th.addEventListener("click", () => {
+        const key = th.dataset.sort;
+        if (sortKey === key) sortAsc = !sortAsc;
+        else { sortKey = key; sortAsc = true; }
+        renderTable();
+      });
+    });
+
+    document.getElementById("csvInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          state = parseTwoSectionCsv(String(reader.result));
+          saveState();
+          document.getElementById("subtitle").textContent = `Kaynak: ${file.name} • Yerel ve çevrimdışı çalışır`;
+          renderAll();
+        } catch (err) {
+          alert("CSV okunamadı: " + err.message);
+        }
+      };
+      reader.readAsText(file, "utf-8");
+      e.target.value = "";
+    });
+
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const mLines = ['"Bölüm / Konu","Durum"']
+        .concat(state.modules.map(m => `${csvEscape(m["Bölüm / Konu"])},${csvEscape(m["Durum"])}`));
+      const qLines = ['"Soru No","Konu","Kullanıcı Yanıtı","Doğru Yanıt","Sonuç"']
+        .concat(state.questions.map(q => [
+          csvEscape(q["Soru No"]),
+          csvEscape(q["Konu"]),
+          csvEscape(q["Kullanıcı Yanıtı"]),
+          csvEscape(q["Doğru Yanıt"]),
+          csvEscape(q["Sonuç"])
+        ].join(",")));
+      const content = "\uFEFF" + mLines.join("\n") + "\n\n" + qLines.join("\n");
+      const blob = new Blob([content], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "tibbi-istatistik-calisma-raporu.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      localStorage.removeItem(STORAGE_KEY);
+      state = {
+        modules: structuredClone(DEFAULT_MODULES),
+        questions: structuredClone(DEFAULT_QUESTIONS)
+      };
+      document.getElementById("subtitle").textContent = "Kaynak: tibbi-istatistik-calisma-raporu.csv • Yerel ve çevrimdışı çalışır";
+      renderAll();
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
