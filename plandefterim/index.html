@@ -321,6 +321,8 @@
     }
 
     .face-front {
+      transform: translateZ(0.6px);
+      -webkit-transform: translateZ(0.6px);
       border-radius: 2px var(--book-radius) var(--book-radius) 2px;
       background-color: #f4eee2;
       background-image:
@@ -330,7 +332,8 @@
     }
 
     .face-back {
-      transform: rotateY(180deg) translateZ(0.15px);
+      transform: rotateY(180deg) translateZ(0.6px);
+      -webkit-transform: rotateY(180deg) translateZ(0.6px);
       border-radius: var(--book-radius) 2px 2px var(--book-radius);
       background-color: #f2ecdf;
       background-image:
@@ -355,6 +358,8 @@
       pointer-events: none;
       z-index: 10;
       opacity: 0;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
     }
     .face-front .face-shade {
       background: linear-gradient(90deg, rgba(25,18,12,0.42) 0%, rgba(25,18,12,0.12) 40%, rgba(255,250,235,0.22) 78%, rgba(25,18,12,0.28) 100%);
@@ -440,9 +445,7 @@
       color: var(--gold-foil-deep);
     }
 
-    /* ==========================================================================
-       LEFT-PAGE AD-FREE SKETCH (PHONE MOCKUP) SYSTEM
-       ========================================================================== */
+    /* LEFT-PAGE AD-FREE SKETCH (PHONE MOCKUP) SYSTEM */
     .sketch-wrap {
       flex: 1;
       display: flex;
@@ -806,7 +809,6 @@
 
         <!-- ================================================================
              LEAF 8 (Base Right Page): SONSÖZ & KAPANIŞ
-             (Spread 8 Right, pairs with LEAF 7 Back = İstatistik Sketch)
              ================================================================ -->
         <article class="leaf" id="leaf-8" style="z-index: 1;">
           <div class="face face-front paper-face">
@@ -879,7 +881,6 @@
             <div class="face-shade"></div>
           </div>
 
-          <!-- SPREAD 8 LEFT: İSTATİSTİK SKETCH -->
           <div class="face face-back paper-face">
             <div class="paper-pad">
               <div class="page-header">
@@ -963,7 +964,6 @@
             <div class="face-shade"></div>
           </div>
 
-          <!-- SPREAD 7 LEFT: EZBER KARTLARI SKETCH -->
           <div class="face face-back paper-face">
             <div class="paper-pad">
               <div class="page-header">
@@ -1031,7 +1031,6 @@
             <div class="face-shade"></div>
           </div>
 
-          <!-- SPREAD 6 LEFT: POMODORO SKETCH -->
           <div class="face face-back paper-face">
             <div class="paper-pad">
               <div class="page-header">
@@ -1105,7 +1104,6 @@
             <div class="face-shade"></div>
           </div>
 
-          <!-- SPREAD 5 LEFT: BRANŞ DENEME & SORU KUMBARASI SKETCH -->
           <div class="face face-back paper-face">
             <div class="paper-pad">
               <div class="page-header">
@@ -1178,7 +1176,6 @@
             <div class="face-shade"></div>
           </div>
 
-          <!-- SPREAD 4 LEFT: KONU & VİDEO TAKİP SKETCH -->
           <div class="face face-back paper-face">
             <div class="paper-pad">
               <div class="page-header">
@@ -1258,7 +1255,6 @@
             <div class="face-shade"></div>
           </div>
 
-          <!-- SPREAD 3 LEFT: PLAN DEFTERİ SKETCH -->
           <div class="face face-back paper-face">
             <div class="paper-pad">
               <div class="page-header">
@@ -1324,7 +1320,6 @@
             <div class="face-shade"></div>
           </div>
 
-          <!-- SPREAD 2 LEFT: ANA EKRAN & TAKVİM SKETCH -->
           <div class="face face-back paper-face">
             <div class="paper-pad">
               <div class="page-header">
@@ -1520,21 +1515,26 @@
           const leaf = leaves[i];
           let localP = 0;
           let angle = 0;
+          let depth = 0;
 
           if (i < activeTurn) {
+            // Sola katlanan sayfalar: yeni çevrilen yaprak öncekinin ÜSTÜNDE durur
             localP = 1;
             angle = -180;
             leaf.style.zIndex = String(100 + i);
+            depth = i * 1.4;
           } else if (i === activeTurn) {
+            // Çevrilmekte olan yaprak hem sol hem sağ destenin üstünde uçar
             localP = activeLocal;
             angle = -180 * easeInOutCubic(activeLocal);
-            leaf.style.zIndex = '80';
+            leaf.style.zIndex = '160';
+            depth = 20 + Math.sin(localP * Math.PI) * 12;
           } else {
+            // Sağda bekleyen sayfalar: öndeki yaprak arkadakinin üstünde durur
             leaf.style.zIndex = String(20 - i);
+            depth = (totalTurns - i) * 1.4;
           }
 
-          const liftZ = (i === activeTurn) ? Math.sin(localP * Math.PI) * 10 : 0;
-          const depth = (i === activeTurn) ? 16 + liftZ : (totalTurns - i) * 1.2;
           leaf.style.transform = `translateZ(${depth.toFixed(2)}px) rotateY(${angle.toFixed(2)}deg)`;
 
           const shadeIntensity = (i === activeTurn) ? Math.sin(localP * Math.PI) * 0.58 : 0;
