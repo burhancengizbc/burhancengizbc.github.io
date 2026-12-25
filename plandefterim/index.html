@@ -982,6 +982,55 @@
     .copyright-footer{padding:23px;text-align:center;background:#111713;color:#898d81;font:8px var(--font-ui);letter-spacing:.2em;text-transform:uppercase}
     @media(max-width:767px){.intro-screen{grid-template-columns:1fr;text-align:center;padding:112px 24px 55px;gap:0}.intro-copy{margin:auto}.intro-copy p{margin:auto}.intro-scroll{justify-content:center;margin-top:30px}.intro-book-wrap{min-height:285px}.intro-book{width:178px}.closing-screen{min-height:75svh}}
 
+
+    /* FULL-SCREEN CLOSED COVER: the visitor sees the complete book first */
+    .intro-screen{
+      min-height:100svh;height:100svh;max-height:100svh;
+      display:grid;grid-template-columns:1fr;place-items:center;
+      padding:76px 20px 70px;
+      background:
+        radial-gradient(ellipse 48% 62% at 50% 46%,rgba(68,91,72,.58),transparent 72%),
+        radial-gradient(ellipse at 50% 45%,#27362d,#111713 78%);
+    }
+    .intro-copy{
+      position:absolute;inset:0;max-width:none;width:100%;height:100%;
+      display:flex;align-items:center;justify-content:flex-end;
+      flex-direction:column;padding:0 20px 32px;text-align:center;
+      pointer-events:none;z-index:3;
+    }
+    .intro-copy .intro-kicker,.intro-copy .intro-title,.intro-copy p{display:none}
+    .intro-scroll{pointer-events:none;margin:0;justify-content:center;color:#d1c5b2}
+    .intro-scroll i{background:var(--gold-foil)}
+    .intro-book-wrap{
+      position:absolute;inset:0;min-height:100svh;
+      display:grid;place-items:center;perspective:1800px;
+    }
+    .intro-book{
+      width:min(390px, 54vw, calc(48svh * .70));
+      aspect-ratio:.70;
+      transform:rotate(-4deg) rotateY(-10deg);
+      filter:drop-shadow(34px 38px 34px #000a);
+    }
+    .intro-book-cover{
+      padding:clamp(28px,5vw,48px) clamp(22px,4vw,38px);
+      background:
+        radial-gradient(ellipse at 30% 18%,#ffffff14,transparent 55%),
+        linear-gradient(145deg,#344b3c 0%,#1d3025 58%,#111c15 100%);
+    }
+    .intro-book-cover:before{inset:15px;border-color:#c69a7080}
+    .intro-book-title{font-size:clamp(44px,6vw,64px);line-height:.93}
+    .intro-book-kicker,.intro-book-author{font-size:9px;letter-spacing:.28em}
+    .intro-book-sub{font-size:18px;letter-spacing:.16em}
+    @media(max-width:767px){
+      .intro-screen{padding:65px 14px 62px}
+      .intro-book-wrap{min-height:100svh}
+      .intro-book{width:min(72vw,calc(42svh * .70));transform:rotate(-3deg) rotateY(-8deg)}
+      .intro-book-title{font-size:clamp(39px,11vw,54px)}
+      .intro-book-kicker,.intro-book-author{font-size:7px}
+      .intro-book-sub{font-size:15px}
+      .intro-scroll{font-size:8px;letter-spacing:.16em}
+    }
+
   </style>
 </head>
 <body>
@@ -1412,6 +1461,7 @@
       ];
 
       const totalTurns = 5; // 5 flipping leaves reveal 6 distinct views (Cover + 5 spreads)
+      const coverHold = 0.16; // Keep the complete cover visible before the first turn
       const labels = ['Kapak', 'Gelecek', 'Düzen', 'Odak', 'Özellikler', 'Sonsöz'];
 
       let targetProgress = 0;
@@ -1442,6 +1492,9 @@
           currentProgress = targetProgress;
         }
 
+        // Reserve the opening part of the scroll stage for viewing the closed cover.
+        const turnProgress = Math.max(0, Math.min(1, (currentProgress - coverHold) / (1 - coverHold)));
+
         // Update scroll hint visibility
         if (currentProgress > 0.025) {
           scrollHint.classList.add('is-hidden');
@@ -1450,20 +1503,20 @@
         }
 
         // Update vertical progress rail & page counter
-        railFill.style.height = (currentProgress * 100).toFixed(2) + '%';
-        const activeIndex = Math.min(5, Math.floor(currentProgress * totalTurns + 0.00001));
+        railFill.style.height = (turnProgress * 100).toFixed(2) + '%';
+        const activeIndex = Math.min(5, Math.floor(turnProgress * totalTurns + 0.00001));
         pageCounter.textContent = String(activeIndex + 1).padStart(2, '0') + ' / 06';
         railLabel.textContent = labels[activeIndex];
 
         // On desktop, smoothly slide book to the right when it opens so the two-page spread stays centered
-        const openRatio = Math.min(1, currentProgress * 5);
+        const openRatio = Math.min(1, turnProgress * 5);
         const easedOpen = easeInOutCubic(openRatio);
 
         if (!isMobile) {
           const halfPageWidth = bookWrapper.offsetWidth * 0.5;
           const shiftX = easedOpen * halfPageWidth;
           // Subtle living tilt as user reads
-          const tiltX = 6 - easedOpen * 3.5;
+          const tiltX = 2.5 - easedOpen * 3.5;
           bookWrapper.style.transform = `translateX(${shiftX.toFixed(2)}px) rotateX(${tiltX.toFixed(2)}deg)`;
 
           // Fade in left board, spine & left paper stack as soon as cover opens
@@ -1479,7 +1532,7 @@
         }
 
         // Only the current physical leaf turns. Completed and future leaves stay still.
-        const scaled = currentProgress * totalTurns;
+        const scaled = turnProgress * totalTurns;
         const activeTurn = Math.min(totalTurns - 1, Math.floor(scaled));
         const activeLocal = Math.max(0, Math.min(1, scaled - activeTurn));
 
