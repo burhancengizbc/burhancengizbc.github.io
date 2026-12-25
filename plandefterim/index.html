@@ -1,0 +1,1530 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plan Defterim | Hayatını Yaz</title>
+  <meta name="description" content="Plan Defterim — Hayatını yaz. Geleceği planla, kaosu düzene sok, hedeflerine odaklan. Geliştirici: Burhan Cengiz." />
+
+  <!-- Google Fonts: Classic Serif Display, Warm Editorial Body & Clean Micro Labels -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & BASE RESET
+       ========================================================================== */
+    :root {
+      --desk-bg-inner: #2b211b;
+      --desk-bg-outer: #110c09;
+      --cover-base: #24382e;       /* Deep classic navy-charcoal cloth/leatherette */
+      --cover-edge: #142019;
+      --gold-foil: #c69a70;
+      --gold-foil-bright: #e2c19a;
+      --gold-foil-deep: #936748;
+      --paper-light: #faf6ee;
+      --paper-mid: #f5efe3;
+      --paper-edge: #e9dfc9;
+      --paper-stack: #dfd4bc;
+      --ink-primary: #231f1b;
+      --ink-secondary: #5a5248;
+      --ink-muted: #8a7f70;
+      --rule-line: rgba(138, 127, 112, 0.22);
+      --ribbon-color: #7c3f38;     /* Subtle woven satin burgundy-brown ribbon */
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-body: 'Lora', Georgia, serif;
+      --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
+
+      /* Book Dimensions (Responsive) */
+      --page-w: min(41vw, 440px);
+      --page-h: min(74vh, 610px);
+      --book-radius: 6px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      background-color: var(--desk-bg-outer);
+      color: var(--ink-primary);
+      font-family: var(--font-body);
+      scroll-behavior: auto; /* Driven smoothly by custom rAF lerp */
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      overflow-x: hidden;
+      background-color: var(--desk-bg-outer);
+    }
+
+    /* ==========================================================================
+       SCROLL TRACK & STICKY DESK STAGE
+       ========================================================================== */
+    .scroll-track {
+      position: relative;
+      height: 660vh; /* Generous scroll runway for deliberate, silky page turns */
+      width: 100%;
+    }
+
+    .stage {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 2200px;
+      perspective-origin: 50% 48%;
+      /* Deep warm walnut/espresso ambient desk surface */
+      background:
+        radial-gradient(ellipse 70% 65% at 50% 44%, rgba(168, 128, 86, 0.16) 0%, rgba(43, 33, 27, 0.55) 45%, rgba(17, 12, 9, 0.96) 100%),
+        repeating-linear-gradient(
+          92deg,
+          rgba(255, 255, 255, 0.006) 0px,
+          rgba(255, 255, 255, 0.006) 2px,
+          rgba(0, 0, 0, 0.03) 2px,
+          rgba(0, 0, 0, 0.03) 9px
+        ),
+        radial-gradient(circle at 50% 50%, var(--desk-bg-inner), var(--desk-bg-outer));
+    }
+
+    /* Subtle organic grain over the desk backdrop */
+    .stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.45'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    /* Subtle warm vignette rim */
+    .stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.72);
+    }
+
+    /* ==========================================================================
+       SUBTLE HEADER BRAND MARK & VERTICAL PROGRESS INDICATOR
+       ========================================================================== */
+    .top-brand {
+      position: fixed;
+      top: 24px;
+      left: 28px;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+      opacity: 0.72;
+      transition: opacity 0.4s ease;
+    }
+
+    .top-brand-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold-foil);
+      box-shadow: 0 0 8px rgba(212, 180, 117, 0.6);
+    }
+
+    .top-brand-text {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #e9e0d2;
+      font-weight: 500;
+    }
+
+    /* Discreet vertical progress rail on the right edge */
+    .progress-rail {
+      position: fixed;
+      right: 28px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      pointer-events: none;
+    }
+
+    .page-counter {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      color: rgba(235, 224, 206, 0.78);
+      font-variant-numeric: tabular-nums;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+
+    .rail-track {
+      width: 2px;
+      height: 110px;
+      background: rgba(235, 224, 206, 0.16);
+      border-radius: 99px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .rail-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 0%;
+      background: linear-gradient(180deg, var(--gold-foil-bright), var(--gold-foil-deep));
+      border-radius: 99px;
+    }
+
+    .rail-label {
+      font-family: var(--font-ui);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(212, 180, 117, 0.75);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      max-height: 90px;
+    }
+
+    /* Scroll Hint on Cover (fades out once scrolling begins) */
+    .scroll-hint {
+      position: fixed;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      pointer-events: none;
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .scroll-hint.is-hidden {
+      opacity: 0;
+      transform: translateX(-50%) translateY(10px);
+    }
+
+    .scroll-hint-text {
+      font-family: var(--font-ui);
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(235, 224, 206, 0.78);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .scroll-hint-line {
+      width: 1px;
+      height: 28px;
+      background: linear-gradient(180deg, var(--gold-foil), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+      transform-origin: top;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { transform: scaleY(0.6); opacity: 0.4; }
+      50% { transform: scaleY(1.1); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       3D BOOK ASSEMBLY
+       ========================================================================== */
+    .book-wrapper {
+      position: relative;
+      width: var(--page-w);
+      height: var(--page-h);
+      transform-style: preserve-3d;
+      /* Slight downward offset to center visually; horizontal shift controlled via JS */
+      transform: translateX(0px) translateY(0px) rotateX(6deg);
+      will-change: transform;
+    }
+
+    /* Dynamic soft cast shadow under the book on the desk */
+    .book-shadow {
+      position: absolute;
+      inset: -14px -18px -24px -18px;
+      background: radial-gradient(ellipse at 50% 55%, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.35) 50%, transparent 78%);
+      transform: translateZ(-26px) translateY(18px);
+      filter: blur(18px);
+      pointer-events: none;
+      transition: transform 0.2s linear;
+    }
+
+    /* Woven satin bookmark ribbon peeking out from the bottom */
+    .bookmark-ribbon {
+      position: absolute;
+      bottom: -44px;
+      left: 36%;
+      width: 18px;
+      height: 78px;
+      background: linear-gradient(90deg, #622021 0%, var(--ribbon-color) 35%, #96393a 55%, #5b1d1e 100%);
+      transform: translateZ(-8px) rotate(-2.5deg);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Hardcover Backboard (Right & Left underlying boards for realism) */
+    .back-board {
+      position: absolute;
+      top: -8px;
+      bottom: -8px;
+      left: -4px;
+      right: -10px;
+      background:
+        linear-gradient(135deg, #222a36 0%, var(--cover-base) 55%, var(--cover-edge) 100%);
+      border-radius: 2px 9px 9px 2px;
+      transform: translateZ(-18px);
+      box-shadow:
+        inset -2px 0 6px rgba(0, 0, 0, 0.6),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .left-board {
+      position: absolute;
+      top: -8px;
+      bottom: -8px;
+      left: -10px;
+      right: -4px;
+      background:
+        linear-gradient(225deg, #222a36 0%, var(--cover-base) 55%, var(--cover-edge) 100%);
+      border-radius: 9px 2px 2px 9px;
+      transform-origin: right center;
+      transform: translateX(-100%) translateZ(-18px);
+      box-shadow:
+        inset 2px 0 6px rgba(0, 0, 0, 0.6),
+        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+
+    /* Stacked cream paper block thickness on right side */
+    .paper-stack-right {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      right: -9px;
+      width: 12px;
+      background: repeating-linear-gradient(
+        90deg,
+        #ece3cf 0px,
+        #ece3cf 1px,
+        #d4c7ac 1px,
+        #d4c7ac 2px
+      );
+      border-radius: 0 3px 3px 0;
+      transform: translateZ(-9px) rotateY(8deg);
+      box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.16);
+      pointer-events: none;
+    }
+
+    /* Stacked cream paper block thickness on left side (appears once book opens) */
+    .paper-stack-left {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: -10px;
+      width: 12px;
+      background: repeating-linear-gradient(
+        90deg,
+        #d4c7ac 0px,
+        #d4c7ac 1px,
+        #ece3cf 1px,
+        #ece3cf 2px
+      );
+      border-radius: 3px 0 0 3px;
+      transform: translateX(calc(-1 * var(--page-w))) translateZ(-9px);
+      box-shadow: inset 2px 0 4px rgba(0, 0, 0, 0.16);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Central Spine Crease */
+    .book-spine {
+      position: absolute;
+      top: -8px;
+      bottom: -8px;
+      left: -10px;
+      width: 20px;
+      background: linear-gradient(90deg, #10141a 0%, #26303d 48%, #0e1217 100%);
+      transform: translateZ(-12px);
+      border-radius: 4px;
+      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       INDIVIDUAL 3D TURNING LEAVES
+       ========================================================================== */
+    .leaf {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: left center;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Front side of a leaf (Right-hand page when closed/resting) */
+    .face-front {
+      border-radius: 2px var(--book-radius) var(--book-radius) 2px;
+      background:
+        linear-gradient(90deg, rgba(110, 92, 68, 0.14) 0%, rgba(250, 246, 238, 0) 9%),
+        linear-gradient(135deg, var(--paper-light) 0%, var(--paper-mid) 70%, var(--paper-edge) 100%);
+      box-shadow:
+        inset 1px 0 0 rgba(255, 255, 255, 0.7),
+        inset -2px 0 6px rgba(107, 89, 64, 0.08);
+    }
+
+    /* Back side of a leaf (Left-hand page after turning) */
+    .face-back {
+      transform: rotateY(180deg);
+      border-radius: var(--book-radius) 2px 2px var(--book-radius);
+      background:
+        linear-gradient(270deg, rgba(110, 92, 68, 0.15) 0%, rgba(250, 246, 238, 0) 10%),
+        linear-gradient(225deg, var(--paper-light) 0%, var(--paper-mid) 70%, var(--paper-edge) 100%);
+      box-shadow:
+        inset -1px 0 0 rgba(255, 255, 255, 0.65),
+        inset 2px 0 6px rgba(107, 89, 64, 0.08);
+    }
+
+    /* Paper grain texture overlay on all inner paper pages */
+    .paper-face::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.28;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.35'/%3E%3C/svg%3E");
+      mix-blend-mode: multiply;
+    }
+
+    /* Dynamic lighting / curvature shadow overlay updated by JS during flip */
+    .face-shade {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 10;
+      opacity: 0;
+      transition: none;
+    }
+
+    .face-front .face-shade {
+      background: linear-gradient(90deg, rgba(25, 18, 12, 0.42) 0%, rgba(25, 18, 12, 0.12) 40%, rgba(255, 250, 235, 0.22) 78%, rgba(25, 18, 12, 0.28) 100%);
+    }
+
+    .face-back .face-shade {
+      background: linear-gradient(270deg, rgba(25, 18, 12, 0.42) 0%, rgba(25, 18, 12, 0.12) 40%, rgba(255, 250, 235, 0.2) 78%, rgba(25, 18, 12, 0.28) 100%);
+    }
+
+    /* ==========================================================================
+       HARDCOVER STYLING (Leaf 0 Front)
+       ========================================================================== */
+    .cover-front {
+      background:
+        radial-gradient(ellipse at 30% 22%, rgba(212, 180, 117, 0.08) 0%, transparent 55%),
+        linear-gradient(145deg, #242d3a 0%, var(--cover-base) 48%, #131820 100%);
+      border-radius: 3px 9px 9px 3px;
+      padding: 40px 34px;
+      box-shadow:
+        inset 10px 0 18px rgba(0, 0, 0, 0.45),
+        inset -2px 0 3px rgba(255, 255, 255, 0.06),
+        inset 0 2px 2px rgba(255, 255, 255, 0.08);
+      text-align: center;
+      align-items: center;
+    }
+
+    /* Leatherette / book cloth texture */
+    .cover-front::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.35;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='0.4'/%3E%3C/svg%3E");
+      mix-blend-mode: overlay;
+    }
+
+    /* Embossed hinge crease line near spine */
+    .cover-hinge {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 22px;
+      width: 2px;
+      background: linear-gradient(90deg, rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.07));
+      pointer-events: none;
+    }
+
+    /* Blind-debossed inner gold frame */
+    .cover-frame {
+      position: absolute;
+      inset: 20px 20px 20px 34px;
+      border: 1px solid rgba(212, 180, 117, 0.28);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .cover-frame::after {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(212, 180, 117, 0.14);
+      border-radius: 2px;
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 26px 12px 18px 22px;
+    }
+
+    .cover-kicker {
+      font-family: var(--font-ui);
+      font-size: 9.5px;
+      letter-spacing: 0.34em;
+      text-transform: uppercase;
+      color: rgba(212, 180, 117, 0.72);
+    }
+
+    .cover-title-group {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 4.4vw, 3.45rem);
+      font-weight: 600;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, #f1dfb2 0%, var(--gold-foil) 48%, #a68544 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.65));
+    }
+
+    .cover-ornament {
+      width: 110px;
+      height: 16px;
+      color: var(--gold-foil);
+      opacity: 0.85;
+    }
+
+    .cover-subtitle {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.15rem, 1.8vw, 1.45rem);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      color: rgba(235, 210, 154, 0.88);
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+    }
+
+    .cover-author {
+      font-family: var(--font-ui);
+      font-size: 10.5px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(212, 180, 117, 0.76);
+      font-weight: 500;
+    }
+
+    /* Inside front cover (dark marbled/linen endpaper) */
+    .endpaper-left {
+      background:
+        radial-gradient(circle at 70% 30%, rgba(212, 180, 117, 0.07), transparent 60%),
+        linear-gradient(225deg, #252c36 0%, #1c222b 100%);
+      padding: 40px 36px;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    .ex-libris {
+      border: 1px solid rgba(212, 180, 117, 0.26);
+      padding: 28px 24px;
+      max-width: 240px;
+      border-radius: 2px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ex-libris-label {
+      font-family: var(--font-ui);
+      font-size: 9px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(212, 180, 117, 0.68);
+    }
+
+    .ex-libris-title {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.55rem;
+      color: rgba(235, 210, 154, 0.88);
+    }
+
+    .ex-libris-line {
+      width: 36px;
+      height: 1px;
+      background: rgba(212, 180, 117, 0.35);
+      margin: 4px 0;
+    }
+
+    .ex-libris-note {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: rgba(226, 216, 198, 0.62);
+    }
+
+    /* ==========================================================================
+       EDITORIAL INNER PAGE TYPOGRAPHY & NOTEBOOK MOTIFS
+       ========================================================================== */
+    .paper-pad {
+      position: relative;
+      z-index: 2;
+      height: 100%;
+      width: 100%;
+      padding: clamp(24px, 4.2vh, 42px) clamp(22px, 3.2vw, 40px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .page-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--rule-line);
+      padding-bottom: 10px;
+    }
+
+    .chapter-tag {
+      font-family: var(--font-ui);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .date-stamp {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .page-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(14px, 2.2vh, 22px);
+      padding: 16px 0;
+    }
+
+    .page-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.75vw, 2.45rem);
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--ink-primary);
+      letter-spacing: -0.01em;
+    }
+
+    .page-heading-italic {
+      font-style: italic;
+      color: #6f5633;
+    }
+
+    .page-copy {
+      font-family: var(--font-body);
+      font-size: clamp(0.88rem, 1.12vw, 1.02rem);
+      line-height: 1.78;
+      color: var(--ink-secondary);
+    }
+
+    .page-quote {
+      border-left: 2px solid var(--gold-foil);
+      padding-left: 16px;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.08rem, 1.38vw, 1.28rem);
+      line-height: 1.55;
+      color: var(--ink-primary);
+    }
+
+    .page-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--rule-line);
+      padding-top: 10px;
+      font-family: var(--font-ui);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+    }
+
+    .page-num {
+      font-family: var(--font-display);
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--ink-secondary);
+    }
+
+    /* Minimalist Planner Illustration Motif (Leaf 1) */
+    .planner-motif {
+      border: 1px solid rgba(138, 127, 112, 0.28);
+      border-radius: 3px;
+      padding: 16px 18px;
+      background: rgba(255, 252, 245, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .planner-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px dashed rgba(138, 127, 112, 0.25);
+      padding-bottom: 6px;
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      color: var(--ink-secondary);
+    }
+
+    .planner-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .planner-time {
+      font-weight: 600;
+      color: #8c6d3b;
+      min-width: 44px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Minimal Ink Checklist Motif (Leaf 2) */
+    .ink-checklist {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .ink-check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(138, 127, 112, 0.16);
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      color: var(--ink-secondary);
+    }
+
+    .ink-box {
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+      border: 1.25px solid #8c6d3b;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #8c6d3b;
+    }
+
+    .ink-check-item.is-done span {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    /* Minimal Focus Ring Motif (Leaf 3) */
+    .focus-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 26px 20px;
+      border: 1px solid rgba(138, 127, 112, 0.25);
+      border-radius: 4px;
+      background: radial-gradient(circle at center, rgba(212, 180, 117, 0.08), transparent 70%);
+      gap: 12px;
+    }
+
+    .focus-timer {
+      font-family: var(--font-display);
+      font-size: 2.6rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: var(--ink-primary);
+      line-height: 1;
+    }
+
+    .focus-caption {
+      font-family: var(--font-ui);
+      font-size: 9.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #8c6d3b;
+    }
+
+    /* Features Grid/List (Leaf 4) */
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(12px, 1.8vh, 18px);
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--rule-line);
+    }
+
+    .feature-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .feature-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(140, 109, 59, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: #8c6d3b;
+      background: rgba(255, 252, 245, 0.65);
+    }
+
+    .feature-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.2;
+      margin-bottom: 3px;
+    }
+
+    .feature-desc {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: var(--ink-secondary);
+    }
+
+    /* Colophon & Links (Leaf 5) */
+    .epilogue-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-top: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--rule-line);
+    }
+
+    .editorial-link {
+      font-family: var(--font-ui);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #7c5f31;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(124, 95, 49, 0.35);
+      padding-bottom: 2px;
+      transition: color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .editorial-link:hover {
+      color: var(--ink-primary);
+      border-color: var(--ink-primary);
+    }
+
+    .colophon {
+      font-family: var(--font-ui);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      margin-top: 10px;
+    }
+
+    /* Ruled subtle margin line motif */
+    .ruled-bg {
+      background-image: repeating-linear-gradient(
+        180deg,
+        transparent 0px,
+        transparent 27px,
+        rgba(138, 127, 112, 0.11) 27px,
+        rgba(138, 127, 112, 0.11) 28px
+      );
+    }
+
+    /* ==========================================================================
+       RESPONSIVE MOBILE ADAPTATION (< 768px)
+       Single-page portrait book flipping cleanly from right to left
+       ========================================================================== */
+    @media (max-width: 767px) {
+      :root {
+        --page-w: min(86vw, 370px);
+        --page-h: min(72dvh, 560px);
+      }
+
+      .top-brand {
+        top: 16px;
+        left: 18px;
+      }
+
+      .progress-rail {
+        right: 10px;
+        gap: 10px;
+      }
+
+      .rail-track {
+        height: 76px;
+      }
+
+      .rail-label {
+        display: none;
+      }
+
+      .left-board,
+      .paper-stack-left,
+      .book-spine {
+        display: none !important;
+      }
+
+      .scroll-hint {
+        bottom: 20px;
+      }
+    }
+
+    .intro-screen{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:5vw;padding:125px clamp(24px,9vw,140px) 90px;color:#f5eee2;background:radial-gradient(ellipse 55% 65% at 78% 48%,rgba(68,91,72,.58),transparent 72%),radial-gradient(ellipse at 20% 20%,#27362d,#171b18 72%);position:relative;overflow:hidden}
+    .intro-copy{max-width:590px;position:relative;z-index:1}.intro-kicker{font:600 10px var(--font-ui);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-foil)}
+    .intro-title{font:500 clamp(58px,7.5vw,108px)/.93 var(--font-display);letter-spacing:-.045em;margin:25px 0 26px;color:#f4eddf}.intro-title em{color:#d7b894;font-weight:500}
+    .intro-copy p{max-width:445px;color:#c1beb3;font:14px/1.9 var(--font-ui)}
+    .intro-scroll{display:flex;align-items:center;gap:14px;margin-top:48px;color:#c8c0b2;font:9px var(--font-ui);letter-spacing:.2em;text-transform:uppercase}.intro-scroll i{display:block;width:42px;height:1px;background:var(--gold-foil)}
+    .intro-book-wrap{min-height:440px;display:grid;place-items:center;perspective:1400px}
+    .intro-book{position:relative;width:min(290px,65vw);aspect-ratio:.70;transform:rotate(-7deg) rotateY(-14deg);transform-style:preserve-3d;filter:drop-shadow(28px 34px 25px #0009)}
+    .intro-book-cover{position:absolute;inset:0;padding:34px 27px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;color:#f1e4cb;border:1px solid #92754e;background:radial-gradient(ellipse at 30% 20%,#ffffff13,transparent 55%),linear-gradient(145deg,#344b3c,#1b2b21 72%,#111c15);box-shadow:inset 10px 0 18px #0005,inset -2px 0 4px #fff1}
+    .intro-book-cover:before{content:"";position:absolute;inset:12px;border:1px solid #c69a7066;pointer-events:none}
+    .intro-book-kicker,.intro-book-author{font:8px var(--font-ui);letter-spacing:.25em;text-transform:uppercase;color:#d6b58f}
+    .intro-book-title{font:600 clamp(35px,4vw,48px)/.95 var(--font-display);letter-spacing:-.03em;color:#f1dfb9;text-shadow:0 2px 3px #0008}
+    .intro-book-sub{font:italic 15px var(--font-display);color:#d9bc96;letter-spacing:.12em}
+    .intro-book-spine{position:absolute;left:-12px;top:0;bottom:0;width:13px;background:linear-gradient(90deg,#101b14,#415342 48%,#17251c);transform:rotateY(-90deg);transform-origin:right}
+    .intro-book-pages{position:absolute;right:-10px;top:7px;bottom:7px;width:11px;background:repeating-linear-gradient(0deg,#d7cbb7 0 2px,#f5eee2 2px 4px);transform:skewY(1deg)}
+    .closing-screen{min-height:82svh;display:grid;place-items:center;text-align:center;padding:100px 24px;color:#f4eddf;background:radial-gradient(ellipse at 50% 20%,#34483a,#17211b 68%)}
+    .closing-inner{max-width:680px}.closing-kicker{color:var(--gold-foil);font:600 10px var(--font-ui);letter-spacing:.28em;text-transform:uppercase}
+    .closing-title{font:500 clamp(48px,8vw,90px)/.95 var(--font-display);letter-spacing:-.045em;margin:24px 0}
+    .closing-copy{color:#c2c0b6;font:14px/1.9 var(--font-ui);max-width:520px;margin:0 auto 30px}
+    .closing-link{display:inline-block;padding:16px 24px;border:1px solid var(--gold-foil);color:#f4eddf;text-decoration:none;font:9px var(--font-ui);letter-spacing:.18em;text-transform:uppercase;transition:.25s}
+    .closing-link:hover{background:var(--gold-foil);color:#1b241d}
+    .copyright-footer{padding:23px;text-align:center;background:#111713;color:#898d81;font:8px var(--font-ui);letter-spacing:.2em;text-transform:uppercase}
+    @media(max-width:767px){.intro-screen{grid-template-columns:1fr;text-align:center;padding:112px 24px 55px;gap:0}.intro-copy{margin:auto}.intro-copy p{margin:auto}.intro-scroll{justify-content:center;margin-top:30px}.intro-book-wrap{min-height:285px}.intro-book{width:178px}.closing-screen{min-height:75svh}}
+
+  </style>
+</head>
+<body>
+
+  <!-- Discreet Top Brand Indicator -->
+  <div class="top-brand" aria-hidden="true">
+    <span class="top-brand-dot"></span>
+    <span class="top-brand-text">Plan Defterim</span>
+  </div>
+
+  <!-- Refined Vertical Progress Indicator -->
+  <aside class="progress-rail" aria-label="Sayfa ilerleme göstergesi">
+    <span class="page-counter" id="pageCounter">01 / 06</span>
+    <div class="rail-track">
+      <div class="rail-fill" id="railFill"></div>
+    </div>
+    <span class="rail-label" id="railLabel">Kapak</span>
+  </aside>
+
+  <!-- Subtle Scroll Hint (only visible on cover, fades out on scroll) -->
+  <div class="scroll-hint" id="scrollHint">
+    <span class="scroll-hint-text">Sayfaları çevirmek için aşağı kaydırın</span>
+    <span class="scroll-hint-line"></span>
+  </div>
+
+
+  <section class="intro-screen" aria-label="Plan Defterim tanıtımı">
+    <div class="intro-copy">
+      <div class="intro-kicker">Daha düzenli bir hayat için</div>
+      <h1 class="intro-title">Hayatını<br><em>kendi elinle</em><br>yaz.</h1>
+      <p>Hayallerini erteleme. Aklındaki planları görünür kıl, önceliklerini belirle ve her gün kendin için küçük bir adım at.</p>
+      <div class="intro-scroll"><i></i> Kitabı keşfetmek için aşağı kaydır</div>
+    </div>
+    <div class="intro-book-wrap" aria-hidden="true">
+      <div class="intro-book"><div class="intro-book-spine"></div><div class="intro-book-pages"></div>
+        <div class="intro-book-cover">
+          <span class="intro-book-kicker">Kişisel planlayıcı & günlük</span>
+          <div class="intro-book-title">Plan<br>Defterim</div>
+          <span class="intro-book-sub">Hayatını Yaz</span>
+          <span class="intro-book-author">Burhan Cengiz</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tall Vertical Scroll Container -->
+  <main class="scroll-track" id="scrollTrack">
+    <div class="stage">
+      <div class="book-wrapper" id="bookWrapper">
+
+        <!-- Soft Cast Desk Shadow & Woven Satin Bookmark Ribbon -->
+        <div class="book-shadow" id="bookShadow"></div>
+        <div class="bookmark-ribbon"></div>
+
+        <!-- Underlying Hardcover Boards & Paper Stack Thickness -->
+        <div class="left-board" id="leftBoard"></div>
+        <div class="paper-stack-left" id="paperStackLeft"></div>
+        <div class="book-spine" id="bookSpine"></div>
+        <div class="back-board"></div>
+        <div class="paper-stack-right"></div>
+
+        <!-- ================================================================
+             LEAF 5 (Base Right Page): SONSÖZ & KAPANIŞ
+             ================================================================ -->
+        <article class="leaf" id="leaf-5" style="z-index: 1;">
+          <div class="face face-front paper-face">
+            <div class="paper-pad">
+              <div class="page-header">
+                <span class="chapter-tag">SONSÖZ</span>
+                <span class="date-stamp">Kapanış</span>
+              </div>
+
+              <div class="page-body">
+                <h2 class="page-heading">4. Plan Defterim'i <span class="page-heading-italic">Kullan</span></h2>
+                <p class="page-copy">
+                  Bu sadece bir yazılım değil; senin sadık sırdaşın, kişisel asistanın ve başarı yolundaki pusulan. Kağıdın samimiyeti, dijitalin gücüyle buluştu.
+                </p>
+
+                <div class="epilogue-links">
+                  <a class="editorial-link" href="https://burhancengiz.com/plandefterim/privacy-policy.html" target="_blank" rel="noopener noreferrer">
+                    Gizlilik Politikası
+                  </a>
+                  <a class="editorial-link" href="https://burhancengiz.com/" target="_blank" rel="noopener noreferrer">
+                    Burhan Cengiz Portfolyo
+                  </a>
+                </div>
+
+                <p class="colophon">© 2026 Plan Defterim • Burhan Cengiz</p>
+              </div>
+
+              <div class="page-footer">
+                <span>Plan Defterim | Hayatını Yaz</span>
+                <span class="page-num">06</span>
+              </div>
+            </div>
+            <div class="face-shade"></div>
+          </div>
+
+          <div class="face face-back paper-face">
+            <div class="paper-pad" style="justify-content:center; align-items:center; text-align:center;">
+              <p class="date-stamp">Son sayfa.</p>
+            </div>
+            <div class="face-shade"></div>
+          </div>
+        </article>
+
+        <!-- ================================================================
+             LEAF 4: UYGULAMA ÖZELLİKLERİ ("Neler Sunar?")
+             ================================================================ -->
+        <article class="leaf" id="leaf-4" style="z-index: 2;">
+          <div class="face face-front paper-face">
+            <div class="paper-pad">
+              <div class="page-header">
+                <span class="chapter-tag">ÖZELLİKLER</span>
+                <span class="date-stamp">Plan Defterim</span>
+              </div>
+
+              <div class="page-body">
+                <h2 class="page-heading">Neler <span class="page-heading-italic">Sunar?</span></h2>
+
+                <div class="features-list">
+                  <div class="feature-item">
+                    <div class="feature-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="feature-title">Ders Programları</div>
+                      <p class="feature-desc">Kendi ders ve çalışma rutininizi özgürce oluşturun.</p>
+                    </div>
+                  </div>
+
+                  <div class="feature-item">
+                    <div class="feature-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <polyline points="12 7 12 12 15 15"></polyline>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="feature-title">Çalışma Süreleri</div>
+                      <p class="feature-desc">Odak seanslarınızı ve günlük emeğinizi takip edin.</p>
+                    </div>
+                  </div>
+
+                  <div class="feature-item">
+                    <div class="feature-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M9 11l3 3L22 4"></path>
+                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="feature-title">Günlük Görevler</div>
+                      <p class="feature-desc">Önceliklerinizi sıralayın, tamamladıkça ilerlemenizi görün.</p>
+                    </div>
+                  </div>
+
+                  <div class="feature-item">
+                    <div class="feature-icon" aria-hidden="true">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                      </svg>
+                    </div>
+                    <div>
+                      <div class="feature-title">İstatistikler &amp; Gizlilik</div>
+                      <p class="feature-desc">Gelişiminizi sade grafiklerle izleyin; verileriniz size özeldir.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="page-footer">
+                <span>Özellikler</span>
+                <span class="page-num">05</span>
+              </div>
+            </div>
+            <div class="face-shade"></div>
+          </div>
+
+          <div class="face face-back paper-face ruled-bg">
+            <div class="paper-pad" style="justify-content:center;">
+              <p class="page-quote">“Kağıdın dinginliği, cebindeki modern planlayıcıda yaşar.”</p>
+            </div>
+            <div class="face-shade"></div>
+          </div>
+        </article>
+
+        <!-- ================================================================
+             LEAF 3: BÖLÜM III • ODAK
+             ================================================================ -->
+        <article class="leaf" id="leaf-3" style="z-index: 3;">
+          <div class="face face-front paper-face">
+            <div class="paper-pad">
+              <div class="page-header">
+                <span class="chapter-tag">BÖLÜM III • ODAK</span>
+                <span class="date-stamp">Derin Çalışma</span>
+              </div>
+
+              <div class="page-body">
+                <h2 class="page-heading">3. Hedeflerine <span class="page-heading-italic">Odaklan</span></h2>
+                <p class="page-copy">
+                  Gürültüyü sustur. Zihnindeki karmaşayı bir kenara bırak ve seni gerçekten heyecanlandıran o tek şeye odaklan. Başarı, dikkatin disiplinidir.
+                </p>
+
+                <div class="focus-card" aria-hidden="true">
+                  <span class="focus-caption">Odak Seansı</span>
+                  <div class="focus-timer">25 : 00</div>
+                  <svg width="88" height="4" viewBox="0 0 88 4">
+                    <line x1="0" y1="2" x2="88" y2="2" stroke="rgba(140,109,59,0.22)" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="0" y1="2" x2="58" y2="2" stroke="#8c6d3b" stroke-width="2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+              </div>
+
+              <div class="page-footer">
+                <span>Bölüm III</span>
+                <span class="page-num">04</span>
+              </div>
+            </div>
+            <div class="face-shade"></div>
+          </div>
+
+          <div class="face face-back paper-face ruled-bg">
+            <div class="paper-pad" style="justify-content:center;">
+              <span class="chapter-tag" style="margin-bottom:10px;">Notlar</span>
+              <p class="page-quote">“Az şey yap, ama hakkını vererek yap.”</p>
+            </div>
+            <div class="face-shade"></div>
+          </div>
+        </article>
+
+        <!-- ================================================================
+             LEAF 2: BÖLÜM II • DÜZEN
+             ================================================================ -->
+        <article class="leaf" id="leaf-2" style="z-index: 4;">
+          <div class="face face-front paper-face">
+            <div class="paper-pad">
+              <div class="page-header">
+                <span class="chapter-tag">BÖLÜM II • DÜZEN</span>
+                <span class="date-stamp">Günlük Akış</span>
+              </div>
+
+              <div class="page-body">
+                <h2 class="page-heading">2. Kaosu <span class="page-heading-italic">Düzene Sok</span></h2>
+                <p class="page-copy">
+                  Hayat karmaşıktır ama kontrol edilebilir. Dağınık düşünceleri satırlara dök, önceliklerini belirle. Düzenin olduğu yerde huzur, huzurun olduğu yerde verim vardır.
+                </p>
+
+                <!-- Clean minimal checklist motif rendered in ink style -->
+                <div class="ink-checklist" aria-hidden="true">
+                  <div class="ink-check-item is-done">
+                    <span class="ink-box">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </span>
+                    <span>Günün ilk üç önceliğini belirle</span>
+                  </div>
+                  <div class="ink-check-item is-done">
+                    <span class="ink-box">
+                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                      </svg>
+                    </span>
+                    <span>Haftalık ders programını gözden geçir</span>
+                  </div>
+                  <div class="ink-check-item">
+                    <span class="ink-box"></span>
+                    <span>Akşam kısa bir değerlendirme notu yaz</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="page-footer">
+                <span>Bölüm II</span>
+                <span class="page-num">03</span>
+              </div>
+            </div>
+            <div class="face-shade"></div>
+          </div>
+
+          <div class="face face-back paper-face ruled-bg">
+            <div class="paper-pad" style="justify-content:center;">
+              <span class="chapter-tag" style="margin-bottom:10px;">Hatırlatma</span>
+              <p class="page-quote">“Zihnin fikir üretmek içindir, onları saklamak için değil.”</p>
+            </div>
+            <div class="face-shade"></div>
+          </div>
+        </article>
+
+        <!-- ================================================================
+             LEAF 1: BÖLÜM I • GELECEK
+             ================================================================ -->
+        <article class="leaf" id="leaf-1" style="z-index: 5;">
+          <div class="face face-front paper-face">
+            <div class="paper-pad">
+              <div class="page-header">
+                <span class="chapter-tag">BÖLÜM I • GELECEK</span>
+                <span class="date-stamp">Başlangıç</span>
+              </div>
+
+              <div class="page-body">
+                <h2 class="page-heading">1. Geleceği <span class="page-heading-italic">Planla</span></h2>
+                <p class="page-quote">
+                  “Zaman akıp giderken dümende sen ol. Yarınını bugünden hayal et, adımlarını bugünden belirle. Unutma; planlanmamış bir gelecek, başkalarının rüyasıdır.”
+                </p>
+
+                <!-- Subtle minimalist ruled planner motif -->
+                <div class="planner-motif" aria-hidden="true">
+                  <div class="planner-row">
+                    <span class="planner-time">09:00</span>
+                    <span>Haftalık hedeflerin yazılması</span>
+                  </div>
+                  <div class="planner-row">
+                    <span class="planner-time">11:30</span>
+                    <span>Derin çalışma ve odak bloğu</span>
+                  </div>
+                  <div class="planner-row">
+                    <span class="planner-time">16:00</span>
+                    <span>İlerleme takibi ve notlar</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="page-footer">
+                <span>Bölüm I</span>
+                <span class="page-num">02</span>
+              </div>
+            </div>
+            <div class="face-shade"></div>
+          </div>
+
+          <div class="face face-back paper-face ruled-bg">
+            <div class="paper-pad" style="justify-content:center;">
+              <span class="chapter-tag" style="margin-bottom:10px;">İlk Adım</span>
+              <p class="page-quote">“Bir yılı planlamak için tohum ek; bir hayatı planlamak için yönünü çiz.”</p>
+            </div>
+            <div class="face-shade"></div>
+          </div>
+        </article>
+
+        <!-- ================================================================
+             LEAF 0: HARDCOVER FRONT COVER
+             ================================================================ -->
+        <article class="leaf" id="leaf-0" style="z-index: 6;">
+          <div class="face face-front cover-front">
+            <div class="cover-hinge"></div>
+            <div class="cover-frame"></div>
+
+            <div class="cover-content">
+              <span class="cover-kicker">Kişisel Planlayıcı &amp; Günlük</span>
+
+              <div class="cover-title-group">
+                <h1 class="cover-title">Plan<br />Defterim</h1>
+
+                <!-- Delicate gold ornament divider -->
+                <svg class="cover-ornament" viewBox="0 0 120 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <line x1="0" y1="8" x2="46" y2="8" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.7" />
+                  <path d="M60 2L66 8L60 14L54 8L60 2Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.25" />
+                  <circle cx="48" cy="8" r="1.4" fill="currentColor" />
+                  <circle cx="72" cy="8" r="1.4" fill="currentColor" />
+                  <line x1="74" y1="8" x2="120" y2="8" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.7" />
+                </svg>
+
+                <p class="cover-subtitle">Hayatını Yaz</p>
+              </div>
+
+              <span class="cover-author">Burhan Cengiz</span>
+            </div>
+
+            <div class="face-shade"></div>
+          </div>
+
+          <div class="face face-back endpaper-left">
+            <div class="ex-libris">
+              <span class="ex-libris-label">Plan Defterim</span>
+              <div class="ex-libris-title">Hayatını Yaz</div>
+              <div class="ex-libris-line"></div>
+              <p class="ex-libris-note">
+                Düşüncelerini satırlara dök, hedeflerini görünür kıl.
+              </p>
+            </div>
+            <div class="face-shade"></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </main>
+
+  <section class="closing-screen"><div class="closing-inner">
+    <div class="closing-kicker">Şimdi sıra sende</div>
+    <h2 class="closing-title">Yeni sayfan<br>bugün başlasın.</h2>
+    <p class="closing-copy">Hayatını başkalarının temposuna göre değil, kendi hedeflerine göre şekillendir. Plan Defterim ile kendi yolunu çiz.</p>
+    <a class="closing-link" href="mailto:iletisim@burhancengiz.com?subject=Plan%20Defterim">Plan Defterim'i keşfet ↗</a>
+  </div></section>
+  <footer class="copyright-footer">PLAN DEFTERİM · BURHAN CENGİZ · © 2026</footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // DOM Elements
+      const scrollTrack = document.getElementById('scrollTrack');
+      const bookWrapper = document.getElementById('bookWrapper');
+      const bookShadow = document.getElementById('bookShadow');
+      const leftBoard = document.getElementById('leftBoard');
+      const paperStackLeft = document.getElementById('paperStackLeft');
+      const bookSpine = document.getElementById('bookSpine');
+      const scrollHint = document.getElementById('scrollHint');
+      const pageCounter = document.getElementById('pageCounter');
+      const railFill = document.getElementById('railFill');
+      const railLabel = document.getElementById('railLabel');
+
+      // Leaves that turn (Leaf 0 = Cover, Leaf 1..4 = Inner spreads; Leaf 5 rests as base)
+      const leaves = [
+        document.getElementById('leaf-0'),
+        document.getElementById('leaf-1'),
+        document.getElementById('leaf-2'),
+        document.getElementById('leaf-3'),
+        document.getElementById('leaf-4'),
+        document.getElementById('leaf-5')
+      ];
+
+      const totalTurns = 5; // 5 flipping leaves reveal 6 distinct views (Cover + 5 spreads)
+      const labels = ['Kapak', 'Gelecek', 'Düzen', 'Odak', 'Özellikler', 'Sonsöz'];
+
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let isMobile = window.innerWidth < 768;
+
+      // Read raw vertical scroll progress [0..1]
+      function updateTargetProgress() {
+        const maxScroll = scrollTrack.offsetHeight - window.innerHeight;
+        if (maxScroll <= 0) {
+          targetProgress = 0;
+          return;
+        }
+        const raw = window.scrollY / maxScroll;
+        targetProgress = Math.max(0, Math.min(1, raw));
+      }
+
+      // Smooth cubic ease for realistic paper inertia
+      function easeInOutCubic(t) {
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      // Render a single animation frame
+      function render() {
+        // Linear interpolation (damping) for silky scroll-to-flip feel
+        currentProgress += (targetProgress - currentProgress) * 0.085;
+        if (Math.abs(targetProgress - currentProgress) < 0.0001) {
+          currentProgress = targetProgress;
+        }
+
+        // Update scroll hint visibility
+        if (currentProgress > 0.025) {
+          scrollHint.classList.add('is-hidden');
+        } else {
+          scrollHint.classList.remove('is-hidden');
+        }
+
+        // Update vertical progress rail & page counter
+        railFill.style.height = (currentProgress * 100).toFixed(2) + '%';
+        const activeIndex = Math.min(5, Math.floor(currentProgress * totalTurns + 0.00001));
+        pageCounter.textContent = String(activeIndex + 1).padStart(2, '0') + ' / 06';
+        railLabel.textContent = labels[activeIndex];
+
+        // On desktop, smoothly slide book to the right when it opens so the two-page spread stays centered
+        const openRatio = Math.min(1, currentProgress * 5);
+        const easedOpen = easeInOutCubic(openRatio);
+
+        if (!isMobile) {
+          const halfPageWidth = bookWrapper.offsetWidth * 0.5;
+          const shiftX = easedOpen * halfPageWidth;
+          // Subtle living tilt as user reads
+          const tiltX = 6 - easedOpen * 3.5;
+          bookWrapper.style.transform = `translateX(${shiftX.toFixed(2)}px) rotateX(${tiltX.toFixed(2)}deg)`;
+
+          // Fade in left board, spine & left paper stack as soon as cover opens
+          leftBoard.style.opacity = easedOpen.toFixed(3);
+          paperStackLeft.style.opacity = easedOpen.toFixed(3);
+          bookSpine.style.opacity = easedOpen.toFixed(3);
+
+          // Cast shadow shifts subtly with the open spread
+          bookShadow.style.transform = `translateZ(-26px) translateX(${(-easedOpen * halfPageWidth * 0.48).toFixed(1)}px) translateY(18px) scaleX(${(1 + easedOpen * 0.85).toFixed(3)})`;
+        } else {
+          bookWrapper.style.transform = `translateX(0px) rotateX(2deg)`;
+          bookShadow.style.transform = `translateZ(-26px) translateY(16px)`;
+        }
+
+        // Only the current physical leaf turns. Completed and future leaves stay still.
+        const scaled = currentProgress * totalTurns;
+        const activeTurn = Math.min(totalTurns - 1, Math.floor(scaled));
+        const activeLocal = Math.max(0, Math.min(1, scaled - activeTurn));
+
+        for (let i = 0; i < totalTurns; i++) {
+          const leaf = leaves[i];
+          let localP = 0;
+          let angle = 0;
+
+          if (i < activeTurn) {
+            localP = 1;
+            angle = -180;
+            leaf.style.zIndex = String(10 + i);
+          } else if (i === activeTurn) {
+            localP = activeLocal;
+            angle = -180 * easeInOutCubic(activeLocal);
+            leaf.style.zIndex = '30';
+          } else {
+            leaf.style.zIndex = String(20 - i);
+          }
+
+          const liftZ = (i === activeTurn) ? Math.sin(localP * Math.PI) * 10 : 0;
+          const depth = (i === activeTurn) ? 16 + liftZ : (totalTurns - i) * 1.2;
+          leaf.style.transform = `translateZ(${depth.toFixed(2)}px) rotateY(${angle.toFixed(2)}deg)`;
+
+          const shadeIntensity = (i === activeTurn) ? Math.sin(localP * Math.PI) * 0.58 : 0;
+          const frontShade = leaf.querySelector('.face-front .face-shade');
+          const backShade = leaf.querySelector('.face-back .face-shade');
+          if (frontShade) frontShade.style.opacity = shadeIntensity.toFixed(3);
+          if (backShade) backShade.style.opacity = (shadeIntensity * 0.82).toFixed(3);
+        }
+
+        requestAnimationFrame(render);
+      }
+
+      // Listeners
+      window.addEventListener('scroll', updateTargetProgress, { passive: true });
+      window.addEventListener('resize', () => {
+        isMobile = window.innerWidth < 768;
+        updateTargetProgress();
+      });
+
+      // Initialize
+      updateTargetProgress();
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
