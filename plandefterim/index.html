@@ -4,21 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Plan Defterim | Hayatını Yaz</title>
-  <meta name="description" content="Plan Defterim — Hayatını yaz. Geleceği planla, kaosu düzene sok, hedeflerine odaklan. Geliştirici: Burhan Cengiz." />
+  <meta name="description" content="Plan Defterim — Sınav takvimi, konu ve video takibi, branş denemeleri, soru kumbarası, Pomodoro, ezber kartları ve istatistikler tek defterde. Geliştirici: Burhan Cengiz." />
 
-  <!-- Google Fonts: Classic Serif Display, Warm Editorial Body & Clean Micro Labels -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
 
   <style>
-    /* ==========================================================================
-       DESIGN TOKENS & BASE RESET
-       ========================================================================== */
     :root {
       --desk-bg-inner: #2b211b;
       --desk-bg-outer: #110c09;
-      --cover-base: #24382e;       /* Deep classic navy-charcoal cloth/leatherette */
+      --cover-base: #24382e;
       --cover-edge: #142019;
       --gold-foil: #c69a70;
       --gold-foil-bright: #e2c19a;
@@ -26,33 +22,31 @@
       --paper-light: #faf6ee;
       --paper-mid: #f5efe3;
       --paper-edge: #e9dfc9;
-      --paper-stack: #dfd4bc;
       --ink-primary: #231f1b;
       --ink-secondary: #5a5248;
       --ink-muted: #8a7f70;
+      --accent-warm: #c46224;
+      --accent-soft: rgba(196, 98, 36, 0.11);
+      --indigo: #4e56a6;
+      --sage: #2e6041;
       --rule-line: rgba(138, 127, 112, 0.22);
-      --ribbon-color: #7c3f38;     /* Subtle woven satin burgundy-brown ribbon */
+      --ribbon-color: #7c3f38;
       --font-display: 'Cormorant Garamond', Georgia, serif;
       --font-body: 'Lora', Georgia, serif;
       --font-ui: 'Inter', system-ui, -apple-system, sans-serif;
 
-      /* Book Dimensions (Responsive) */
       --page-w: min(41vw, 440px);
-      --page-h: min(74vh, 610px);
+      --page-h: min(76vh, 630px);
       --book-radius: 6px;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     html {
       background-color: var(--desk-bg-outer);
       color: var(--ink-primary);
       font-family: var(--font-body);
-      scroll-behavior: auto; /* Driven smoothly by custom rAF lerp */
+      scroll-behavior: auto;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
@@ -62,12 +56,10 @@
       background-color: var(--desk-bg-outer);
     }
 
-    /* ==========================================================================
-       SCROLL TRACK & STICKY DESK STAGE
-       ========================================================================== */
+    /* SCROLL TRACK & STICKY STAGE */
     .scroll-track {
       position: relative;
-      height: 660vh; /* Generous scroll runway for deliberate, silky page turns */
+      height: 960vh;
       width: 100%;
     }
 
@@ -83,20 +75,12 @@
       justify-content: center;
       perspective: 2200px;
       perspective-origin: 50% 48%;
-      /* Deep warm walnut/espresso ambient desk surface */
       background:
         radial-gradient(ellipse 70% 65% at 50% 44%, rgba(168, 128, 86, 0.16) 0%, rgba(43, 33, 27, 0.55) 45%, rgba(17, 12, 9, 0.96) 100%),
-        repeating-linear-gradient(
-          92deg,
-          rgba(255, 255, 255, 0.006) 0px,
-          rgba(255, 255, 255, 0.006) 2px,
-          rgba(0, 0, 0, 0.03) 2px,
-          rgba(0, 0, 0, 0.03) 9px
-        ),
+        repeating-linear-gradient(92deg, rgba(255,255,255,0.006) 0px, rgba(255,255,255,0.006) 2px, rgba(0,0,0,0.03) 2px, rgba(0,0,0,0.03) 9px),
         radial-gradient(circle at 50% 50%, var(--desk-bg-inner), var(--desk-bg-outer));
     }
 
-    /* Subtle organic grain over the desk backdrop */
     .stage::before {
       content: "";
       position: absolute;
@@ -107,7 +91,6 @@
       mix-blend-mode: overlay;
     }
 
-    /* Subtle warm vignette rim */
     .stage::after {
       content: "";
       position: absolute;
@@ -116,22 +99,18 @@
       box-shadow: inset 0 0 140px rgba(0, 0, 0, 0.72);
     }
 
-    /* ==========================================================================
-       SUBTLE HEADER BRAND MARK & VERTICAL PROGRESS INDICATOR
-       ========================================================================== */
+    /* TOP BRAND & PROGRESS RAIL */
     .top-brand {
       position: fixed;
       top: 24px;
       left: 28px;
-      z-index: 40;
+      z-index: 200;
       display: flex;
       align-items: center;
       gap: 10px;
       pointer-events: none;
-      opacity: 0.72;
-      transition: opacity 0.4s ease;
+      opacity: 0.76;
     }
-
     .top-brand-dot {
       width: 6px;
       height: 6px;
@@ -139,7 +118,6 @@
       background: var(--gold-foil);
       box-shadow: 0 0 8px rgba(212, 180, 117, 0.6);
     }
-
     .top-brand-text {
       font-family: var(--font-ui);
       font-size: 11px;
@@ -149,20 +127,18 @@
       font-weight: 500;
     }
 
-    /* Discreet vertical progress rail on the right edge */
     .progress-rail {
       position: fixed;
-      right: 28px;
+      right: 26px;
       top: 50%;
       transform: translateY(-50%);
-      z-index: 40;
+      z-index: 200;
       display: flex;
       flex-direction: column;
       align-items: center;
       gap: 14px;
       pointer-events: none;
     }
-
     .page-counter {
       font-family: var(--font-ui);
       font-size: 11px;
@@ -173,7 +149,6 @@
       writing-mode: vertical-rl;
       transform: rotate(180deg);
     }
-
     .rail-track {
       width: 2px;
       height: 110px;
@@ -182,7 +157,6 @@
       overflow: hidden;
       position: relative;
     }
-
     .rail-fill {
       position: absolute;
       top: 0;
@@ -192,86 +166,70 @@
       background: linear-gradient(180deg, var(--gold-foil-bright), var(--gold-foil-deep));
       border-radius: 99px;
     }
-
     .rail-label {
       font-family: var(--font-ui);
       font-size: 10px;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: rgba(212, 180, 117, 0.75);
+      color: rgba(212, 180, 117, 0.8);
       writing-mode: vertical-rl;
       transform: rotate(180deg);
-      max-height: 90px;
+      max-height: 115px;
     }
 
-    /* Scroll Hint on Cover (fades out once scrolling begins) */
     .scroll-hint {
       position: fixed;
-      bottom: 28px;
+      bottom: 26px;
       left: 50%;
       transform: translateX(-50%);
-      z-index: 40;
+      z-index: 200;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       pointer-events: none;
       transition: opacity 0.5s ease, transform 0.5s ease;
     }
-
-    .scroll-hint.is-hidden {
-      opacity: 0;
-      transform: translateX(-50%) translateY(10px);
-    }
-
+    .scroll-hint.is-hidden { opacity: 0; transform: translateX(-50%) translateY(10px); }
     .scroll-hint-text {
       font-family: var(--font-ui);
-      font-size: 11px;
+      font-size: 10.5px;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       color: rgba(235, 224, 206, 0.78);
-      text-align: center;
       white-space: nowrap;
     }
-
     .scroll-hint-line {
       width: 1px;
-      height: 28px;
+      height: 26px;
       background: linear-gradient(180deg, var(--gold-foil), transparent);
       animation: scrollPulse 2s ease-in-out infinite;
       transform-origin: top;
     }
-
     @keyframes scrollPulse {
       0%, 100% { transform: scaleY(0.6); opacity: 0.4; }
       50% { transform: scaleY(1.1); opacity: 1; }
     }
 
-    /* ==========================================================================
-       3D BOOK ASSEMBLY
-       ========================================================================== */
+    /* 3D BOOK ASSEMBLY */
     .book-wrapper {
       position: relative;
       width: var(--page-w);
       height: var(--page-h);
       transform-style: preserve-3d;
-      /* Slight downward offset to center visually; horizontal shift controlled via JS */
-      transform: translateX(0px) translateY(0px) rotateX(6deg);
+      transform: translateX(0px) rotateX(6deg);
       will-change: transform;
     }
 
-    /* Dynamic soft cast shadow under the book on the desk */
     .book-shadow {
       position: absolute;
       inset: -14px -18px -24px -18px;
-      background: radial-gradient(ellipse at 50% 55%, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.35) 50%, transparent 78%);
+      background: radial-gradient(ellipse at 50% 55%, rgba(0,0,0,0.68) 0%, rgba(0,0,0,0.35) 50%, transparent 78%);
       transform: translateZ(-26px) translateY(18px);
       filter: blur(18px);
       pointer-events: none;
-      transition: transform 0.2s linear;
     }
 
-    /* Woven satin bookmark ribbon peeking out from the bottom */
     .bookmark-ribbon {
       position: absolute;
       bottom: -44px;
@@ -281,111 +239,71 @@
       background: linear-gradient(90deg, #622021 0%, var(--ribbon-color) 35%, #96393a 55%, #5b1d1e 100%);
       transform: translateZ(-8px) rotate(-2.5deg);
       clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 82%, 0 100%);
-      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.45);
       z-index: 0;
       pointer-events: none;
     }
 
-    /* Hardcover Backboard (Right & Left underlying boards for realism) */
     .back-board {
       position: absolute;
-      top: -8px;
-      bottom: -8px;
-      left: -4px;
-      right: -10px;
-      background:
-        linear-gradient(135deg, #222a36 0%, var(--cover-base) 55%, var(--cover-edge) 100%);
+      top: -8px; bottom: -8px; left: -4px; right: -10px;
+      background: linear-gradient(135deg, #222a36 0%, var(--cover-base) 55%, var(--cover-edge) 100%);
       border-radius: 2px 9px 9px 2px;
       transform: translateZ(-18px);
-      box-shadow:
-        inset -2px 0 6px rgba(0, 0, 0, 0.6),
-        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+      box-shadow: inset -2px 0 6px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.08);
     }
 
     .left-board {
       position: absolute;
-      top: -8px;
-      bottom: -8px;
-      left: -10px;
-      right: -4px;
-      background:
-        linear-gradient(225deg, #222a36 0%, var(--cover-base) 55%, var(--cover-edge) 100%);
+      top: -8px; bottom: -8px; left: -10px; right: -4px;
+      background: linear-gradient(225deg, #222a36 0%, var(--cover-base) 55%, var(--cover-edge) 100%);
       border-radius: 9px 2px 2px 9px;
       transform-origin: right center;
       transform: translateX(-100%) translateZ(-18px);
-      box-shadow:
-        inset 2px 0 6px rgba(0, 0, 0, 0.6),
-        inset 0 1px 1px rgba(255, 255, 255, 0.08);
+      box-shadow: inset 2px 0 6px rgba(0,0,0,0.6), inset 0 1px 1px rgba(255,255,255,0.08);
       opacity: 0;
       transition: opacity 0.2s ease;
     }
 
-    /* Stacked cream paper block thickness on right side */
     .paper-stack-right {
       position: absolute;
-      top: 4px;
-      bottom: 4px;
-      right: -9px;
-      width: 12px;
-      background: repeating-linear-gradient(
-        90deg,
-        #ece3cf 0px,
-        #ece3cf 1px,
-        #d4c7ac 1px,
-        #d4c7ac 2px
-      );
+      top: 4px; bottom: 4px; right: -9px; width: 12px;
+      background: repeating-linear-gradient(90deg, #ece3cf 0px, #ece3cf 1px, #d4c7ac 1px, #d4c7ac 2px);
       border-radius: 0 3px 3px 0;
       transform: translateZ(-9px) rotateY(8deg);
-      box-shadow: inset -2px 0 4px rgba(0, 0, 0, 0.16);
+      box-shadow: inset -2px 0 4px rgba(0,0,0,0.16);
       pointer-events: none;
     }
 
-    /* Stacked cream paper block thickness on left side (appears once book opens) */
     .paper-stack-left {
       position: absolute;
-      top: 4px;
-      bottom: 4px;
-      left: -10px;
-      width: 12px;
-      background: repeating-linear-gradient(
-        90deg,
-        #d4c7ac 0px,
-        #d4c7ac 1px,
-        #ece3cf 1px,
-        #ece3cf 2px
-      );
+      top: 4px; bottom: 4px; left: -10px; width: 12px;
+      background: repeating-linear-gradient(90deg, #d4c7ac 0px, #d4c7ac 1px, #ece3cf 1px, #ece3cf 2px);
       border-radius: 3px 0 0 3px;
       transform: translateX(calc(-1 * var(--page-w))) translateZ(-9px);
-      box-shadow: inset 2px 0 4px rgba(0, 0, 0, 0.16);
+      box-shadow: inset 2px 0 4px rgba(0,0,0,0.16);
       opacity: 0;
       pointer-events: none;
     }
 
-    /* Central Spine Crease */
     .book-spine {
       position: absolute;
-      top: -8px;
-      bottom: -8px;
-      left: -10px;
-      width: 20px;
+      top: -8px; bottom: -8px; left: -10px; width: 20px;
       background: linear-gradient(90deg, #10141a 0%, #26303d 48%, #0e1217 100%);
       transform: translateZ(-12px);
       border-radius: 4px;
-      box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.7);
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.7);
       opacity: 0;
       pointer-events: none;
     }
 
-    /* ==========================================================================
-       INDIVIDUAL 3D TURNING LEAVES
-       ========================================================================== */
+    /* OPAQUE 3D LEAVES */
     .leaf {
       position: absolute;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
       transform-origin: left center;
+      -webkit-transform-style: preserve-3d;
       transform-style: preserve-3d;
       will-change: transform;
     }
@@ -393,499 +311,371 @@
     .face {
       position: absolute;
       inset: 0;
-      backface-visibility: hidden;
+      background-color: #f4eee2;
       -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    /* Front side of a leaf (Right-hand page when closed/resting) */
     .face-front {
       border-radius: 2px var(--book-radius) var(--book-radius) 2px;
-      background:
-        linear-gradient(90deg, rgba(110, 92, 68, 0.14) 0%, rgba(250, 246, 238, 0) 9%),
+      background-color: #f4eee2;
+      background-image:
+        linear-gradient(90deg, rgba(110,92,68,0.14) 0%, rgba(250,246,238,0) 9%),
         linear-gradient(135deg, var(--paper-light) 0%, var(--paper-mid) 70%, var(--paper-edge) 100%);
-      box-shadow:
-        inset 1px 0 0 rgba(255, 255, 255, 0.7),
-        inset -2px 0 6px rgba(107, 89, 64, 0.08);
+      box-shadow: inset 1px 0 0 rgba(255,255,255,0.7), inset -2px 0 6px rgba(107,89,64,0.08);
     }
 
-    /* Back side of a leaf (Left-hand page after turning) */
     .face-back {
-      transform: rotateY(180deg);
+      transform: rotateY(180deg) translateZ(0.15px);
       border-radius: var(--book-radius) 2px 2px var(--book-radius);
-      background:
-        linear-gradient(270deg, rgba(110, 92, 68, 0.15) 0%, rgba(250, 246, 238, 0) 10%),
+      background-color: #f2ecdf;
+      background-image:
+        linear-gradient(270deg, rgba(110,92,68,0.15) 0%, rgba(250,246,238,0) 10%),
         linear-gradient(225deg, var(--paper-light) 0%, var(--paper-mid) 70%, var(--paper-edge) 100%);
-      box-shadow:
-        inset -1px 0 0 rgba(255, 255, 255, 0.65),
-        inset 2px 0 6px rgba(107, 89, 64, 0.08);
+      box-shadow: inset -1px 0 0 rgba(255,255,255,0.65), inset 2px 0 6px rgba(107,89,64,0.08);
     }
 
-    /* Paper grain texture overlay on all inner paper pages */
     .paper-face::before {
       content: "";
       position: absolute;
       inset: 0;
       pointer-events: none;
-      opacity: 0.28;
+      opacity: 0.25;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)' opacity='0.35'/%3E%3C/svg%3E");
       mix-blend-mode: multiply;
     }
 
-    /* Dynamic lighting / curvature shadow overlay updated by JS during flip */
     .face-shade {
       position: absolute;
       inset: 0;
       pointer-events: none;
       z-index: 10;
       opacity: 0;
-      transition: none;
     }
-
     .face-front .face-shade {
-      background: linear-gradient(90deg, rgba(25, 18, 12, 0.42) 0%, rgba(25, 18, 12, 0.12) 40%, rgba(255, 250, 235, 0.22) 78%, rgba(25, 18, 12, 0.28) 100%);
+      background: linear-gradient(90deg, rgba(25,18,12,0.42) 0%, rgba(25,18,12,0.12) 40%, rgba(255,250,235,0.22) 78%, rgba(25,18,12,0.28) 100%);
     }
-
     .face-back .face-shade {
-      background: linear-gradient(270deg, rgba(25, 18, 12, 0.42) 0%, rgba(25, 18, 12, 0.12) 40%, rgba(255, 250, 235, 0.2) 78%, rgba(25, 18, 12, 0.28) 100%);
+      background: linear-gradient(270deg, rgba(25,18,12,0.42) 0%, rgba(25,18,12,0.12) 40%, rgba(255,250,235,0.2) 78%, rgba(25,18,12,0.28) 100%);
     }
 
-    /* ==========================================================================
-       HARDCOVER STYLING (Leaf 0 Front)
-       ========================================================================== */
-    .cover-front {
-      background:
-        radial-gradient(ellipse at 30% 22%, rgba(212, 180, 117, 0.08) 0%, transparent 55%),
+    /* HARDCOVER */
+    .face-front.cover-front {
+      background-color: var(--cover-base);
+      background-image:
+        radial-gradient(ellipse at 30% 22%, rgba(212,180,117,0.08) 0%, transparent 55%),
         linear-gradient(145deg, #242d3a 0%, var(--cover-base) 48%, #131820 100%);
       border-radius: 3px 9px 9px 3px;
       padding: 40px 34px;
-      box-shadow:
-        inset 10px 0 18px rgba(0, 0, 0, 0.45),
-        inset -2px 0 3px rgba(255, 255, 255, 0.06),
-        inset 0 2px 2px rgba(255, 255, 255, 0.08);
+      box-shadow: inset 10px 0 18px rgba(0,0,0,0.45), inset -2px 0 3px rgba(255,255,255,0.06), inset 0 2px 2px rgba(255,255,255,0.08);
       text-align: center;
       align-items: center;
     }
+    .cover-hinge { position: absolute; top: 0; bottom: 0; left: 22px; width: 2px; background: linear-gradient(90deg, rgba(0,0,0,0.5), rgba(255,255,255,0.07)); pointer-events: none; }
+    .cover-frame { position: absolute; inset: 20px 20px 20px 34px; border: 1px solid rgba(212,180,117,0.28); border-radius: 3px; pointer-events: none; }
+    .cover-frame::after { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(212,180,117,0.14); border-radius: 2px; }
+    .cover-content { position: relative; z-index: 2; height: 100%; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 26px 12px 18px 22px; }
+    .cover-kicker { font-family: var(--font-ui); font-size: 9.5px; letter-spacing: 0.34em; text-transform: uppercase; color: rgba(212,180,117,0.72); }
+    .cover-title-group { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+    .cover-title { font-family: var(--font-display); font-size: clamp(2.4rem, 4.4vw, 3.45rem); font-weight: 600; line-height: 1.05; background: linear-gradient(135deg, #f1dfb2 0%, var(--gold-foil) 48%, #a68544 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; filter: drop-shadow(0 2px 1px rgba(0,0,0,0.65)); }
+    .cover-ornament { width: 110px; height: 16px; color: var(--gold-foil); opacity: 0.85; }
+    .cover-subtitle { font-family: var(--font-display); font-style: italic; font-size: clamp(1.15rem, 1.8vw, 1.45rem); letter-spacing: 0.14em; color: rgba(235,210,154,0.88); }
+    .cover-author { font-family: var(--font-ui); font-size: 10.5px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(212,180,117,0.76); font-weight: 500; }
 
-    /* Leatherette / book cloth texture */
-    .cover-front::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.35;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='c'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23c)' opacity='0.4'/%3E%3C/svg%3E");
-      mix-blend-mode: overlay;
-    }
-
-    /* Embossed hinge crease line near spine */
-    .cover-hinge {
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 22px;
-      width: 2px;
-      background: linear-gradient(90deg, rgba(0, 0, 0, 0.5), rgba(255, 255, 255, 0.07));
-      pointer-events: none;
-    }
-
-    /* Blind-debossed inner gold frame */
-    .cover-frame {
-      position: absolute;
-      inset: 20px 20px 20px 34px;
-      border: 1px solid rgba(212, 180, 117, 0.28);
-      border-radius: 3px;
-      pointer-events: none;
-    }
-
-    .cover-frame::after {
-      content: "";
-      position: absolute;
-      inset: 5px;
-      border: 1px solid rgba(212, 180, 117, 0.14);
-      border-radius: 2px;
-    }
-
-    .cover-content {
-      position: relative;
-      z-index: 2;
-      height: 100%;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: space-between;
-      padding: 26px 12px 18px 22px;
-    }
-
-    .cover-kicker {
-      font-family: var(--font-ui);
-      font-size: 9.5px;
-      letter-spacing: 0.34em;
-      text-transform: uppercase;
-      color: rgba(212, 180, 117, 0.72);
-    }
-
-    .cover-title-group {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .cover-title {
-      font-family: var(--font-display);
-      font-size: clamp(2.4rem, 4.4vw, 3.45rem);
-      font-weight: 600;
-      line-height: 1.05;
-      letter-spacing: 0.02em;
-      background: linear-gradient(135deg, #f1dfb2 0%, var(--gold-foil) 48%, #a68544 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.65));
-    }
-
-    .cover-ornament {
-      width: 110px;
-      height: 16px;
-      color: var(--gold-foil);
-      opacity: 0.85;
-    }
-
-    .cover-subtitle {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: clamp(1.15rem, 1.8vw, 1.45rem);
-      font-weight: 400;
-      letter-spacing: 0.14em;
-      color: rgba(235, 210, 154, 0.88);
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
-    }
-
-    .cover-author {
-      font-family: var(--font-ui);
-      font-size: 10.5px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: rgba(212, 180, 117, 0.76);
-      font-weight: 500;
-    }
-
-    /* Inside front cover (dark marbled/linen endpaper) */
     .endpaper-left {
-      background:
-        radial-gradient(circle at 70% 30%, rgba(212, 180, 117, 0.07), transparent 60%),
-        linear-gradient(225deg, #252c36 0%, #1c222b 100%);
+      background-color: #1c222b;
+      background-image: radial-gradient(circle at 70% 30%, rgba(212,180,117,0.08), transparent 60%), linear-gradient(225deg, #252c36 0%, #1c222b 100%);
       padding: 40px 36px;
       justify-content: center;
       align-items: center;
       text-align: center;
     }
+    .ex-libris { border: 1px solid rgba(212,180,117,0.28); padding: 30px 24px; max-width: 265px; border-radius: 2px; display: flex; flex-direction: column; align-items: center; gap: 11px; }
+    .ex-libris-label { font-family: var(--font-ui); font-size: 9px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(212,180,117,0.72); }
+    .ex-libris-title { font-family: var(--font-display); font-style: italic; font-size: 1.6rem; color: rgba(235,210,154,0.92); }
+    .ex-libris-line { width: 38px; height: 1px; background: rgba(212,180,117,0.35); margin: 2px 0; }
+    .ex-libris-note { font-family: var(--font-body); font-size: 0.78rem; line-height: 1.68; color: rgba(226,216,198,0.72); }
 
-    .ex-libris {
-      border: 1px solid rgba(212, 180, 117, 0.26);
-      padding: 28px 24px;
-      max-width: 240px;
-      border-radius: 2px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .ex-libris-label {
-      font-family: var(--font-ui);
-      font-size: 9px;
-      letter-spacing: 0.28em;
-      text-transform: uppercase;
-      color: rgba(212, 180, 117, 0.68);
-    }
-
-    .ex-libris-title {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 1.55rem;
-      color: rgba(235, 210, 154, 0.88);
-    }
-
-    .ex-libris-line {
-      width: 36px;
-      height: 1px;
-      background: rgba(212, 180, 117, 0.35);
-      margin: 4px 0;
-    }
-
-    .ex-libris-note {
-      font-family: var(--font-body);
-      font-size: 0.78rem;
-      line-height: 1.65;
-      color: rgba(226, 216, 198, 0.62);
-    }
-
-    /* ==========================================================================
-       EDITORIAL INNER PAGE TYPOGRAPHY & NOTEBOOK MOTIFS
-       ========================================================================== */
+    /* INNER EDITORIAL TYPOGRAPHY */
     .paper-pad {
       position: relative;
       z-index: 2;
       height: 100%;
       width: 100%;
-      padding: clamp(24px, 4.2vh, 42px) clamp(22px, 3.2vw, 40px);
+      padding: clamp(20px, 3.4vh, 34px) clamp(18px, 2.5vw, 32px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
+    .page-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--rule-line); padding-bottom: 8px; }
+    .chapter-tag { font-family: var(--font-ui); font-size: 9px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--ink-muted); }
+    .date-stamp { font-family: var(--font-display); font-style: italic; font-size: 0.88rem; color: var(--ink-muted); }
+    .page-body { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: clamp(10px, 1.7vh, 16px); padding: 10px 0; }
+    .page-heading { font-family: var(--font-display); font-size: clamp(1.6rem, 2.5vw, 2.25rem); font-weight: 600; line-height: 1.08; color: var(--ink-primary); }
+    .page-heading-italic { font-style: italic; color: #7a582e; }
+    .page-copy { font-family: var(--font-body); font-size: clamp(0.82rem, 0.98vw, 0.92rem); line-height: 1.72; color: var(--ink-secondary); }
+    .page-quote { border-left: 2px solid var(--gold-foil); padding-left: 14px; font-family: var(--font-display); font-style: italic; font-size: clamp(1.02rem, 1.24vw, 1.18rem); line-height: 1.5; color: var(--ink-primary); }
+    .page-footer { display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--rule-line); padding-top: 8px; font-family: var(--font-ui); font-size: 9px; letter-spacing: 0.14em; color: var(--ink-muted); }
+    .page-num { font-family: var(--font-display); font-size: 0.95rem; font-weight: 600; color: var(--ink-secondary); }
 
-    .page-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid var(--rule-line);
-      padding-bottom: 10px;
-    }
-
-    .chapter-tag {
-      font-family: var(--font-ui);
-      font-size: 9.5px;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-    }
-
-    .date-stamp {
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: 0.9rem;
-      color: var(--ink-muted);
-    }
-
-    .page-body {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: clamp(14px, 2.2vh, 22px);
-      padding: 16px 0;
-    }
-
-    .page-heading {
-      font-family: var(--font-display);
-      font-size: clamp(1.75rem, 2.75vw, 2.45rem);
-      font-weight: 600;
-      line-height: 1.12;
-      color: var(--ink-primary);
-      letter-spacing: -0.01em;
-    }
-
-    .page-heading-italic {
-      font-style: italic;
-      color: #6f5633;
-    }
-
-    .page-copy {
-      font-family: var(--font-body);
-      font-size: clamp(0.88rem, 1.12vw, 1.02rem);
-      line-height: 1.78;
-      color: var(--ink-secondary);
-    }
-
-    .page-quote {
-      border-left: 2px solid var(--gold-foil);
+    .feature-bullets { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-top: 2px; }
+    .feature-bullets li {
+      position: relative;
       padding-left: 16px;
-      font-family: var(--font-display);
-      font-style: italic;
-      font-size: clamp(1.08rem, 1.38vw, 1.28rem);
-      line-height: 1.55;
-      color: var(--ink-primary);
-    }
-
-    .page-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-top: 1px solid var(--rule-line);
-      padding-top: 10px;
-      font-family: var(--font-ui);
-      font-size: 9.5px;
-      letter-spacing: 0.14em;
-      color: var(--ink-muted);
-    }
-
-    .page-num {
-      font-family: var(--font-display);
-      font-size: 0.98rem;
-      font-weight: 600;
-      color: var(--ink-secondary);
-    }
-
-    /* Minimalist Planner Illustration Motif (Leaf 1) */
-    .planner-motif {
-      border: 1px solid rgba(138, 127, 112, 0.28);
-      border-radius: 3px;
-      padding: 16px 18px;
-      background: rgba(255, 252, 245, 0.55);
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .planner-row {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      border-bottom: 1px dashed rgba(138, 127, 112, 0.25);
-      padding-bottom: 6px;
-      font-family: var(--font-ui);
-      font-size: 0.72rem;
-      color: var(--ink-secondary);
-    }
-
-    .planner-row:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .planner-time {
-      font-weight: 600;
-      color: #8c6d3b;
-      min-width: 44px;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Minimal Ink Checklist Motif (Leaf 2) */
-    .ink-checklist {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin-top: 4px;
-    }
-
-    .ink-check-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding-bottom: 10px;
-      border-bottom: 1px solid rgba(138, 127, 112, 0.16);
       font-family: var(--font-body);
-      font-size: 0.88rem;
-      color: var(--ink-secondary);
-    }
-
-    .ink-box {
-      width: 15px;
-      height: 15px;
-      margin-top: 2px;
-      border: 1.25px solid #8c6d3b;
-      border-radius: 2px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: #8c6d3b;
-    }
-
-    .ink-check-item.is-done span {
-      text-decoration: line-through;
-      color: var(--ink-muted);
-    }
-
-    /* Minimal Focus Ring Motif (Leaf 3) */
-    .focus-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 26px 20px;
-      border: 1px solid rgba(138, 127, 112, 0.25);
-      border-radius: 4px;
-      background: radial-gradient(circle at center, rgba(212, 180, 117, 0.08), transparent 70%);
-      gap: 12px;
-    }
-
-    .focus-timer {
-      font-family: var(--font-display);
-      font-size: 2.6rem;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: var(--ink-primary);
-      line-height: 1;
-    }
-
-    .focus-caption {
-      font-family: var(--font-ui);
-      font-size: 9.5px;
-      letter-spacing: 0.22em;
-      text-transform: uppercase;
-      color: #8c6d3b;
-    }
-
-    /* Features Grid/List (Leaf 4) */
-    .features-list {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(12px, 1.8vh, 18px);
-    }
-
-    .feature-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--rule-line);
-    }
-
-    .feature-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .feature-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid rgba(140, 109, 59, 0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      color: #8c6d3b;
-      background: rgba(255, 252, 245, 0.65);
-    }
-
-    .feature-title {
-      font-family: var(--font-display);
-      font-size: 1.2rem;
-      font-weight: 600;
-      color: var(--ink-primary);
-      line-height: 1.2;
-      margin-bottom: 3px;
-    }
-
-    .feature-desc {
-      font-family: var(--font-body);
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       line-height: 1.5;
       color: var(--ink-secondary);
     }
-
-    /* Colophon & Links (Leaf 5) */
-    .epilogue-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px 20px;
-      margin-top: 8px;
-      padding-top: 14px;
-      border-top: 1px solid var(--rule-line);
+    .feature-bullets li::before {
+      content: "✦";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 0.65rem;
+      color: var(--gold-foil-deep);
     }
 
+    /* ==========================================================================
+       LEFT-PAGE AD-FREE SKETCH (PHONE MOCKUP) SYSTEM
+       ========================================================================== */
+    .sketch-wrap {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 0;
+    }
+
+    .phone-sketch {
+      width: min(100%, 272px);
+      background: #fdf9f2;
+      border: 1.5px solid #2f2821;
+      border-radius: 22px;
+      padding: 12px 11px 14px;
+      box-shadow:
+        6px 7px 0 rgba(138, 127, 112, 0.14),
+        inset 0 0 0 2px #f2ebe0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-family: var(--font-ui);
+      color: #342c24;
+      position: relative;
+    }
+
+    .phone-notch {
+      width: 54px;
+      height: 4px;
+      border-radius: 99px;
+      background: #d8cebe;
+      margin: 0 auto 2px;
+    }
+
+    .mock-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: #3a3026;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed rgba(138, 127, 112, 0.28);
+    }
+    .mock-badge {
+      font-size: 7.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 99px;
+      background: #fff3d6;
+      border: 1px solid #d7b25f;
+      color: #7c5b14;
+      font-weight: 600;
+    }
+    .mock-pdf {
+      font-size: 7.5px;
+      font-weight: 700;
+      padding: 2px 5px;
+      border: 1px solid #8a7f70;
+      border-radius: 3px;
+      color: #4a4035;
+    }
+
+    .mock-card {
+      background: #fffdf9;
+      border: 1px solid rgba(138, 127, 112, 0.28);
+      border-radius: 10px;
+      padding: 8px 9px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .mock-card.is-tinted {
+      background: #f9ecdf;
+      border-color: rgba(196, 98, 36, 0.28);
+    }
+    .mock-card-title { font-size: 9.5px; font-weight: 600; color: #2f261e; }
+    .mock-card-sub { font-size: 7.5px; color: #7c7063; line-height: 1.35; }
+
+    .mock-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5px;
+      background: #f2ebe0;
+      padding: 3px;
+      border-radius: 99px;
+    }
+    .mock-tab {
+      text-align: center;
+      font-size: 8px;
+      font-weight: 500;
+      padding: 4px 6px;
+      border-radius: 99px;
+      color: #6f6457;
+    }
+    .mock-tab.is-on {
+      background: #fffdf9;
+      color: var(--accent-warm);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+    }
+
+    .mock-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .mock-grid-7 { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; text-align: center; }
+    .mock-cal-h { font-size: 6.5px; color: #908475; }
+    .mock-cal-d { font-size: 8px; padding: 3px 0; border-radius: 50%; color: #4a4036; }
+    .mock-cal-d.is-dim { color: #c4b9a8; }
+    .mock-cal-d.is-today { background: var(--indigo); color: #fff; font-weight: 600; }
+
+    .mock-pill-row { display: flex; flex-wrap: wrap; gap: 4px; }
+    .mock-pill {
+      font-size: 7.5px;
+      padding: 3px 7px;
+      border-radius: 99px;
+      border: 1px solid rgba(138, 127, 112, 0.3);
+      background: #fffdf9;
+      color: #5a5045;
+    }
+    .mock-pill.is-green { background: #e3f0e5; border-color: #6b9e76; color: #24512e; font-weight: 600; }
+    .mock-pill.is-accent { background: #fae8db; border-color: var(--accent-warm); color: var(--accent-warm); font-weight: 600; }
+
+    .mock-btn {
+      background: var(--accent-warm);
+      color: #fff;
+      font-size: 8.5px;
+      font-weight: 600;
+      text-align: center;
+      padding: 6px 10px;
+      border-radius: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .mock-progress {
+      width: 100%;
+      height: 6px;
+      border-radius: 99px;
+      background: #efe6d7;
+      overflow: hidden;
+    }
+    .mock-progress > i {
+      display: block;
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent-warm), #df9157);
+      border-radius: 99px;
+    }
+
+    .mock-circle-timer {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      border: 3px solid var(--accent-warm);
+      margin: 4px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #fffdf9;
+      box-shadow: 0 0 0 4px rgba(196, 98, 36, 0.08);
+    }
+    .mock-circle-timer b { font-size: 21px; font-weight: 700; color: #2f261e; line-height: 1; font-variant-numeric: tabular-nums; }
+    .mock-circle-timer span { font-size: 7px; color: #8c7b6a; margin-top: 3px; }
+
+    .mock-day-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(138, 127, 112, 0.2);
+      border-radius: 7px;
+      padding: 5px 8px;
+      background: #fffdf9;
+      font-size: 8px;
+      font-weight: 600;
+    }
+    .mock-day-box span { color: #a79b8c; font-weight: 400; font-size: 7px; }
+
+    .mock-input {
+      border: 1px solid rgba(138, 127, 112, 0.3);
+      border-radius: 6px;
+      padding: 4px 7px;
+      background: #fffdf9;
+      font-size: 7.5px;
+      color: #6b5f52;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .mock-stat-val { font-size: 13px; font-weight: 700; line-height: 1.1; }
+    .mock-subject-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 8.5px;
+      font-weight: 600;
+    }
+    .mock-avatar {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #f4dbe4;
+      color: #7c3f55;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 8px;
+      font-weight: 700;
+    }
+
+    .sketch-caption {
+      text-align: center;
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* EPILOGUE & LINKS */
+    .reward-strip {
+      border: 1px solid rgba(78, 86, 166, 0.3);
+      background: linear-gradient(135deg, rgba(78, 86, 166, 0.09), rgba(140, 109, 59, 0.07));
+      border-radius: 6px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .reward-title { font-family: var(--font-ui); font-size: 0.72rem; font-weight: 600; color: #363c7a; }
+    .reward-desc { font-family: var(--font-body); font-size: 0.74rem; color: var(--ink-secondary); line-height: 1.45; }
+
+    .epilogue-links { display: flex; flex-wrap: wrap; gap: 12px 18px; padding-top: 10px; border-top: 1px solid var(--rule-line); }
     .editorial-link {
       font-family: var(--font-ui);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 500;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -893,181 +683,106 @@
       text-decoration: none;
       border-bottom: 1px solid rgba(124, 95, 49, 0.35);
       padding-bottom: 2px;
-      transition: color 0.25s ease, border-color 0.25s ease;
     }
+    .editorial-link:hover { color: var(--ink-primary); border-color: var(--ink-primary); }
+    .colophon { font-family: var(--font-ui); font-size: 9px; letter-spacing: 0.14em; color: var(--ink-muted); }
 
-    .editorial-link:hover {
-      color: var(--ink-primary);
-      border-color: var(--ink-primary);
-    }
-
-    .colophon {
-      font-family: var(--font-ui);
-      font-size: 10px;
-      letter-spacing: 0.14em;
-      color: var(--ink-muted);
-      margin-top: 10px;
-    }
-
-    /* Ruled subtle margin line motif */
-    .ruled-bg {
-      background-image: repeating-linear-gradient(
-        180deg,
-        transparent 0px,
-        transparent 27px,
-        rgba(138, 127, 112, 0.11) 27px,
-        rgba(138, 127, 112, 0.11) 28px
-      );
-    }
-
-    /* ==========================================================================
-       RESPONSIVE MOBILE ADAPTATION (< 768px)
-       Single-page portrait book flipping cleanly from right to left
-       ========================================================================== */
+    /* MOBILE */
     @media (max-width: 767px) {
       :root {
         --page-w: min(86vw, 370px);
-        --page-h: min(72dvh, 560px);
+        --page-h: min(74dvh, 575px);
       }
-
-      .top-brand {
-        top: 16px;
-        left: 18px;
-      }
-
-      .progress-rail {
-        right: 10px;
-        gap: 10px;
-      }
-
-      .rail-track {
-        height: 76px;
-      }
-
-      .rail-label {
-        display: none;
-      }
-
-      .left-board,
-      .paper-stack-left,
-      .book-spine {
-        display: none !important;
-      }
-
-      .scroll-hint {
-        bottom: 20px;
-      }
+      .top-brand { top: 16px; left: 18px; }
+      .progress-rail { right: 10px; gap: 10px; }
+      .rail-track { height: 76px; }
+      .rail-label { display: none; }
+      .left-board, .paper-stack-left, .book-spine { display: none !important; }
+      .scroll-hint { bottom: 20px; }
     }
 
-    .intro-screen{min-height:100svh;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:5vw;padding:125px clamp(24px,9vw,140px) 90px;color:#f5eee2;background:radial-gradient(ellipse 55% 65% at 78% 48%,rgba(68,91,72,.58),transparent 72%),radial-gradient(ellipse at 20% 20%,#27362d,#171b18 72%);position:relative;overflow:hidden}
-    .intro-copy{max-width:590px;position:relative;z-index:1}.intro-kicker{font:600 10px var(--font-ui);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-foil)}
-    .intro-title{font:500 clamp(58px,7.5vw,108px)/.93 var(--font-display);letter-spacing:-.045em;margin:25px 0 26px;color:#f4eddf}.intro-title em{color:#d7b894;font-weight:500}
-    .intro-copy p{max-width:445px;color:#c1beb3;font:14px/1.9 var(--font-ui)}
-    .intro-scroll{display:flex;align-items:center;gap:14px;margin-top:48px;color:#c8c0b2;font:9px var(--font-ui);letter-spacing:.2em;text-transform:uppercase}.intro-scroll i{display:block;width:42px;height:1px;background:var(--gold-foil)}
-    .intro-book-wrap{min-height:440px;display:grid;place-items:center;perspective:1400px}
-    .intro-book{position:relative;width:min(290px,65vw);aspect-ratio:.70;transform:rotate(-7deg) rotateY(-14deg);transform-style:preserve-3d;filter:drop-shadow(28px 34px 25px #0009)}
-    .intro-book-cover{position:absolute;inset:0;padding:34px 27px;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;color:#f1e4cb;border:1px solid #92754e;background:radial-gradient(ellipse at 30% 20%,#ffffff13,transparent 55%),linear-gradient(145deg,#344b3c,#1b2b21 72%,#111c15);box-shadow:inset 10px 0 18px #0005,inset -2px 0 4px #fff1}
-    .intro-book-cover:before{content:"";position:absolute;inset:12px;border:1px solid #c69a7066;pointer-events:none}
-    .intro-book-kicker,.intro-book-author{font:8px var(--font-ui);letter-spacing:.25em;text-transform:uppercase;color:#d6b58f}
-    .intro-book-title{font:600 clamp(35px,4vw,48px)/.95 var(--font-display);letter-spacing:-.03em;color:#f1dfb9;text-shadow:0 2px 3px #0008}
-    .intro-book-sub{font:italic 15px var(--font-display);color:#d9bc96;letter-spacing:.12em}
-    .intro-book-spine{position:absolute;left:-12px;top:0;bottom:0;width:13px;background:linear-gradient(90deg,#101b14,#415342 48%,#17251c);transform:rotateY(-90deg);transform-origin:right}
-    .intro-book-pages{position:absolute;right:-10px;top:7px;bottom:7px;width:11px;background:repeating-linear-gradient(0deg,#d7cbb7 0 2px,#f5eee2 2px 4px);transform:skewY(1deg)}
-    .closing-screen{min-height:82svh;display:grid;place-items:center;text-align:center;padding:100px 24px;color:#f4eddf;background:radial-gradient(ellipse at 50% 20%,#34483a,#17211b 68%)}
-    .closing-inner{max-width:680px}.closing-kicker{color:var(--gold-foil);font:600 10px var(--font-ui);letter-spacing:.28em;text-transform:uppercase}
-    .closing-title{font:500 clamp(48px,8vw,90px)/.95 var(--font-display);letter-spacing:-.045em;margin:24px 0}
-    .closing-copy{color:#c2c0b6;font:14px/1.9 var(--font-ui);max-width:520px;margin:0 auto 30px}
-    .closing-link{display:inline-block;padding:16px 24px;border:1px solid var(--gold-foil);color:#f4eddf;text-decoration:none;font:9px var(--font-ui);letter-spacing:.18em;text-transform:uppercase;transition:.25s}
-    .closing-link:hover{background:var(--gold-foil);color:#1b241d}
-    .copyright-footer{padding:23px;text-align:center;background:#111713;color:#898d81;font:8px var(--font-ui);letter-spacing:.2em;text-transform:uppercase}
-    @media(max-width:767px){.intro-screen{grid-template-columns:1fr;text-align:center;padding:112px 24px 55px;gap:0}.intro-copy{margin:auto}.intro-copy p{margin:auto}.intro-scroll{justify-content:center;margin-top:30px}.intro-book-wrap{min-height:285px}.intro-book{width:178px}.closing-screen{min-height:75svh}}
-
-
-    /* FULL-SCREEN CLOSED COVER: the visitor sees the complete book first */
-    .intro-screen{
-      min-height:100svh;height:100svh;max-height:100svh;
-      display:grid;grid-template-columns:1fr;place-items:center;
-      padding:76px 20px 70px;
+    /* INTRO & CLOSING SCREENS */
+    .intro-screen {
+      min-height: 100svh; height: 100svh; max-height: 100svh;
+      display: grid; place-items: center; padding: 76px 20px 70px;
       background:
-        radial-gradient(ellipse 48% 62% at 50% 46%,rgba(68,91,72,.58),transparent 72%),
-        radial-gradient(ellipse at 50% 45%,#27362d,#111713 78%);
+        radial-gradient(ellipse 48% 62% at 50% 46%, rgba(68,91,72,.58), transparent 72%),
+        radial-gradient(ellipse at 50% 45%, #27362d, #111713 78%);
+      position: relative; overflow: hidden; color: #f5eee2;
     }
-    .intro-copy{
-      position:absolute;inset:0;max-width:none;width:100%;height:100%;
-      display:flex;align-items:center;justify-content:flex-end;
-      flex-direction:column;padding:0 20px 32px;text-align:center;
-      pointer-events:none;z-index:3;
+    .intro-copy {
+      position: absolute; inset: 0; display: flex; align-items: center;
+      justify-content: flex-end; flex-direction: column; padding: 0 20px 32px;
+      text-align: center; pointer-events: none; z-index: 3;
     }
-    .intro-copy .intro-kicker,.intro-copy .intro-title,.intro-copy p{display:none}
-    .intro-scroll{pointer-events:none;margin:0;justify-content:center;color:#d1c5b2}
-    .intro-scroll i{background:var(--gold-foil)}
-    .intro-book-wrap{
-      position:absolute;inset:0;min-height:100svh;
-      display:grid;place-items:center;perspective:1800px;
+    .intro-scroll { display: flex; align-items: center; gap: 14px; color: #d1c5b2; font: 9px var(--font-ui); letter-spacing: .2em; text-transform: uppercase; }
+    .intro-scroll i { display: block; width: 42px; height: 1px; background: var(--gold-foil); }
+    .intro-book-wrap { position: absolute; inset: 0; display: grid; place-items: center; perspective: 1800px; }
+    .intro-book { position: relative; width: min(390px, 54vw, calc(48svh * .70)); aspect-ratio: .70; transform: rotate(-4deg) rotateY(-10deg); transform-style: preserve-3d; filter: drop-shadow(34px 38px 34px #000a); }
+    .intro-book-cover {
+      position: absolute; inset: 0; padding: clamp(28px,5vw,48px) clamp(22px,4vw,38px);
+      display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center;
+      color: #f1e4cb; border: 1px solid #92754e;
+      background: radial-gradient(ellipse at 30% 18%,#ffffff14,transparent 55%), linear-gradient(145deg,#344b3c 0%,#1d3025 58%,#111c15 100%);
+      box-shadow: inset 10px 0 18px #0005, inset -2px 0 4px #fff1;
     }
-    .intro-book{
-      width:min(390px, 54vw, calc(48svh * .70));
-      aspect-ratio:.70;
-      transform:rotate(-4deg) rotateY(-10deg);
-      filter:drop-shadow(34px 38px 34px #000a);
-    }
-    .intro-book-cover{
-      padding:clamp(28px,5vw,48px) clamp(22px,4vw,38px);
-      background:
-        radial-gradient(ellipse at 30% 18%,#ffffff14,transparent 55%),
-        linear-gradient(145deg,#344b3c 0%,#1d3025 58%,#111c15 100%);
-    }
-    .intro-book-cover:before{inset:15px;border-color:#c69a7080}
-    .intro-book-title{font-size:clamp(44px,6vw,64px);line-height:.93}
-    .intro-book-kicker,.intro-book-author{font-size:9px;letter-spacing:.28em}
-    .intro-book-sub{font-size:18px;letter-spacing:.16em}
+    .intro-book-cover:before { content: ""; position: absolute; inset: 15px; border: 1px solid #c69a7080; pointer-events: none; }
+    .intro-book-kicker, .intro-book-author { font: 9px var(--font-ui); letter-spacing: .28em; text-transform: uppercase; color: #d6b58f; }
+    .intro-book-title { font: 600 clamp(44px,6vw,64px)/.93 var(--font-display); letter-spacing: -.03em; color: #f1dfb9; text-shadow: 0 2px 3px #0008; }
+    .intro-book-sub { font: italic 18px var(--font-display); color: #d9bc96; letter-spacing: .16em; }
+    .intro-book-spine { position: absolute; left: -12px; top: 0; bottom: 0; width: 13px; background: linear-gradient(90deg,#101b14,#415342 48%,#17251c); transform: rotateY(-90deg); transform-origin: right; }
+    .intro-book-pages { position: absolute; right: -10px; top: 7px; bottom: 7px; width: 11px; background: repeating-linear-gradient(0deg,#d7cbb7 0 2px,#f5eee2 2px 4px); transform: skewY(1deg); }
+
+    .closing-screen { min-height: 82svh; display: grid; place-items: center; text-align: center; padding: 100px 24px; color: #f4eddf; background: radial-gradient(ellipse at 50% 20%, #34483a, #17211b 68%); }
+    .closing-inner { max-width: 680px; }
+    .closing-kicker { color: var(--gold-foil); font: 600 10px var(--font-ui); letter-spacing: .28em; text-transform: uppercase; }
+    .closing-title { font: 500 clamp(48px,8vw,90px)/.95 var(--font-display); letter-spacing: -.045em; margin: 24px 0; }
+    .closing-copy { color: #c2c0b6; font: 14px/1.9 var(--font-ui); max-width: 520px; margin: 0 auto 30px; }
+    .closing-link { display: inline-block; padding: 16px 24px; border: 1px solid var(--gold-foil); color: #f4eddf; text-decoration: none; font: 9px var(--font-ui); letter-spacing: .18em; text-transform: uppercase; transition: .25s; }
+    .closing-link:hover { background: var(--gold-foil); color: #1b241d; }
+    .copyright-footer { padding: 23px; text-align: center; background: #111713; color: #898d81; font: 8px var(--font-ui); letter-spacing: .2em; text-transform: uppercase; }
+
     @media(max-width:767px){
       .intro-screen{padding:65px 14px 62px}
-      .intro-book-wrap{min-height:100svh}
       .intro-book{width:min(72vw,calc(42svh * .70));transform:rotate(-3deg) rotateY(-8deg)}
       .intro-book-title{font-size:clamp(39px,11vw,54px)}
       .intro-book-kicker,.intro-book-author{font-size:7px}
       .intro-book-sub{font-size:15px}
       .intro-scroll{font-size:8px;letter-spacing:.16em}
+      .closing-screen{min-height:75svh}
     }
-
   </style>
 </head>
 <body>
 
-  <!-- Discreet Top Brand Indicator -->
   <div class="top-brand" aria-hidden="true">
     <span class="top-brand-dot"></span>
     <span class="top-brand-text">Plan Defterim</span>
   </div>
 
-  <!-- Refined Vertical Progress Indicator -->
   <aside class="progress-rail" aria-label="Sayfa ilerleme göstergesi">
-    <span class="page-counter" id="pageCounter">01 / 06</span>
+    <span class="page-counter" id="pageCounter">01 / 09</span>
     <div class="rail-track">
       <div class="rail-fill" id="railFill"></div>
     </div>
     <span class="rail-label" id="railLabel">Kapak</span>
   </aside>
 
-  <!-- Subtle Scroll Hint (only visible on cover, fades out on scroll) -->
   <div class="scroll-hint" id="scrollHint">
     <span class="scroll-hint-text">Sayfaları çevirmek için aşağı kaydırın</span>
     <span class="scroll-hint-line"></span>
   </div>
 
-
   <section class="intro-screen" aria-label="Plan Defterim tanıtımı">
     <div class="intro-copy">
-      <div class="intro-kicker">Daha düzenli bir hayat için</div>
-      <h1 class="intro-title">Hayatını<br><em>kendi elinle</em><br>yaz.</h1>
-      <p>Hayallerini erteleme. Aklındaki planları görünür kıl, önceliklerini belirle ve her gün kendin için küçük bir adım at.</p>
       <div class="intro-scroll"><i></i> Kitabı keşfetmek için aşağı kaydır</div>
     </div>
     <div class="intro-book-wrap" aria-hidden="true">
-      <div class="intro-book"><div class="intro-book-spine"></div><div class="intro-book-pages"></div>
+      <div class="intro-book">
+        <div class="intro-book-spine"></div>
+        <div class="intro-book-pages"></div>
         <div class="intro-book-cover">
-          <span class="intro-book-kicker">Kişisel planlayıcı & günlük</span>
+          <span class="intro-book-kicker">Kişisel planlayıcı &amp; günlük</span>
           <div class="intro-book-title">Plan<br>Defterim</div>
           <span class="intro-book-sub">Hayatını Yaz</span>
           <span class="intro-book-author">Burhan Cengiz</span>
@@ -1076,16 +791,13 @@
     </div>
   </section>
 
-  <!-- Tall Vertical Scroll Container -->
   <main class="scroll-track" id="scrollTrack">
     <div class="stage">
       <div class="book-wrapper" id="bookWrapper">
 
-        <!-- Soft Cast Desk Shadow & Woven Satin Bookmark Ribbon -->
         <div class="book-shadow" id="bookShadow"></div>
         <div class="bookmark-ribbon"></div>
 
-        <!-- Underlying Hardcover Boards & Paper Stack Thickness -->
         <div class="left-board" id="leftBoard"></div>
         <div class="paper-stack-left" id="paperStackLeft"></div>
         <div class="book-spine" id="bookSpine"></div>
@@ -1093,42 +805,40 @@
         <div class="paper-stack-right"></div>
 
         <!-- ================================================================
-             LEAF 5 (Base Right Page): SONSÖZ & KAPANIŞ
+             LEAF 8 (Base Right Page): SONSÖZ & KAPANIŞ
+             (Spread 8 Right, pairs with LEAF 7 Back = İstatistik Sketch)
              ================================================================ -->
-        <article class="leaf" id="leaf-5" style="z-index: 1;">
+        <article class="leaf" id="leaf-8" style="z-index: 1;">
           <div class="face face-front paper-face">
             <div class="paper-pad">
               <div class="page-header">
                 <span class="chapter-tag">SONSÖZ</span>
                 <span class="date-stamp">Kapanış</span>
               </div>
-
               <div class="page-body">
-                <h2 class="page-heading">4. Plan Defterim'i <span class="page-heading-italic">Kullan</span></h2>
+                <h2 class="page-heading">Emeğini Gör, <span class="page-heading-italic">Yolunu Çiz</span></h2>
                 <p class="page-copy">
-                  Bu sadece bir yazılım değil; senin sadık sırdaşın, kişisel asistanın ve başarı yolundaki pusulan. Kağıdın samimiyeti, dijitalin gücüyle buluştu.
+                  “Bugün gerçekten ne kadar çalıştım?” sorusuna artık tahminle değil, net rakamlarla cevap ver. Haftalık çalışma süreni, deneme sayını, ortalama netini ve tamamladığın videoları tek ekranda izle; istersen PDF olarak kaydet.
                 </p>
-
-                <div class="epilogue-links">
-                  <a class="editorial-link" href="https://burhancengiz.com/plandefterim/privacy-policy.html" target="_blank" rel="noopener noreferrer">
-                    Gizlilik Politikası
-                  </a>
-                  <a class="editorial-link" href="https://burhancengiz.com/" target="_blank" rel="noopener noreferrer">
-                    Burhan Cengiz Portfolyo
-                  </a>
+                <div class="reward-strip">
+                  <div class="reward-title">4 Reklam İzle, 2 Saat Premium!</div>
+                  <p class="reward-desc">
+                    Abone olmadan da ihtiyacın olduğunda 2 saatlik Premium erişimi anında açabilirsin. Premium ile: <strong>Reklamsız · Sınırsız PDF · Bulut Yedek · Temalar</strong>.
+                  </p>
                 </div>
-
+                <div class="epilogue-links">
+                  <a class="editorial-link" href="https://burhancengiz.com/plandefterim/privacy-policy.html" target="_blank" rel="noopener noreferrer">Gizlilik Politikası</a>
+                  <a class="editorial-link" href="https://burhancengiz.com/" target="_blank" rel="noopener noreferrer">Burhan Cengiz</a>
+                </div>
                 <p class="colophon">© 2026 Plan Defterim • Burhan Cengiz</p>
               </div>
-
               <div class="page-footer">
-                <span>Plan Defterim | Hayatını Yaz</span>
-                <span class="page-num">06</span>
+                <span>İstatistik &amp; Sonsöz</span>
+                <span class="page-num">09</span>
               </div>
             </div>
             <div class="face-shade"></div>
           </div>
-
           <div class="face face-back paper-face">
             <div class="paper-pad" style="justify-content:center; align-items:center; text-align:center;">
               <p class="date-stamp">Son sayfa.</p>
@@ -1138,240 +848,520 @@
         </article>
 
         <!-- ================================================================
-             LEAF 4: UYGULAMA ÖZELLİKLERİ ("Neler Sunar?")
+             LEAF 7:
+             FRONT = Spread 7 Right (Ezber Kartları Açıklama)
+             BACK  = Spread 8 Left  (İstatistik Sketch — Reklamsız)
              ================================================================ -->
-        <article class="leaf" id="leaf-4" style="z-index: 2;">
+        <article class="leaf" id="leaf-7" style="z-index: 12;">
           <div class="face face-front paper-face">
             <div class="paper-pad">
               <div class="page-header">
-                <span class="chapter-tag">ÖZELLİKLER</span>
-                <span class="date-stamp">Plan Defterim</span>
+                <span class="chapter-tag">BÖLÜM VI • HAFIZA</span>
+                <span class="date-stamp">Ezber Kartları</span>
               </div>
-
               <div class="page-body">
-                <h2 class="page-heading">Neler <span class="page-heading-italic">Sunar?</span></h2>
+                <h2 class="page-heading">Kendi Kartını <span class="page-heading-italic">Oluştur</span></h2>
+                <p class="page-copy">
+                  Unutmaya meyilli formülleri, kavramları ya da tarihleri tek bir dokunuşla kendi çalışma kartlarına dönüştür. Kartlarını desteler hâlinde topla, doğru ve yanlışlarını görerek gerçekten eksik olduğun noktalara dön.
+                </p>
+                <ul class="feature-bullets">
+                  <li>Ön yüzü soru, arka yüzü cevap olarak hızlıca kart ekle</li>
+                  <li><strong>Çalışmaya Başla</strong> ile tüm kartları sırayla tekrar et</li>
+                  <li>Doğru (✓) ve yanlış (✕) sayılarıyla hafıza karneni takip et</li>
+                </ul>
+                <p class="page-quote">“Okumak tanışmaktır; kartlarla tekrar etmek ise kalıcı dost olmaktır.”</p>
+              </div>
+              <div class="page-footer">
+                <span>Ezber Kartları</span>
+                <span class="page-num">08</span>
+              </div>
+            </div>
+            <div class="face-shade"></div>
+          </div>
 
-                <div class="features-list">
-                  <div class="feature-item">
-                    <div class="feature-icon" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                        <line x1="16" y1="2" x2="16" y2="6"></line>
-                        <line x1="8" y1="2" x2="8" y2="6"></line>
-                        <line x1="3" y1="10" x2="21" y2="10"></line>
-                      </svg>
+          <!-- SPREAD 8 LEFT: İSTATİSTİK SKETCH -->
+          <div class="face face-back paper-face">
+            <div class="paper-pad">
+              <div class="page-header">
+                <span class="chapter-tag">EKRAN ESKİZİ</span>
+                <span class="date-stamp">İstatistik</span>
+              </div>
+              <div class="sketch-wrap">
+                <div class="phone-sketch" aria-hidden="true">
+                  <div class="phone-notch"></div>
+                  <div class="mock-topbar">
+                    <span>← İstatistik</span>
+                    <span style="display:flex; gap:4px; align-items:center;"><span class="mock-pdf">PDF</span><span class="mock-badge">Premium</span></span>
+                  </div>
+                  <div class="mock-grid-2">
+                    <div class="mock-card">
+                      <span class="mock-card-sub">Bu Hafta</span>
+                      <span class="mock-stat-val" style="color:#2b63c9;">0dk</span>
                     </div>
-                    <div>
-                      <div class="feature-title">Ders Programları</div>
-                      <p class="feature-desc">Kendi ders ve çalışma rutininizi özgürce oluşturun.</p>
+                    <div class="mock-card">
+                      <span class="mock-card-sub">Toplam</span>
+                      <span class="mock-stat-val" style="color:#7b3fa0;">50dk</span>
+                    </div>
+                    <div class="mock-card">
+                      <span class="mock-card-sub">Deneme Sayısı</span>
+                      <span class="mock-stat-val" style="color:#2e7d32;">0</span>
+                    </div>
+                    <div class="mock-card">
+                      <span class="mock-card-sub">Ort. Net</span>
+                      <span class="mock-stat-val" style="color:#c98816;">0.00</span>
+                    </div>
+                    <div class="mock-card">
+                      <span class="mock-card-sub">Tamamlanan Video</span>
+                      <span class="mock-stat-val" style="color:#c6423a;">0</span>
+                    </div>
+                    <div class="mock-card">
+                      <span class="mock-card-sub">Toplam Seans</span>
+                      <span class="mock-stat-val" style="color:#1b8378;">2</span>
                     </div>
                   </div>
-
-                  <div class="feature-item">
-                    <div class="feature-icon" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="9"></circle>
-                        <polyline points="12 7 12 12 15 15"></polyline>
-                      </svg>
-                    </div>
-                    <div>
-                      <div class="feature-title">Çalışma Süreleri</div>
-                      <p class="feature-desc">Odak seanslarınızı ve günlük emeğinizi takip edin.</p>
-                    </div>
-                  </div>
-
-                  <div class="feature-item">
-                    <div class="feature-icon" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M9 11l3 3L22 4"></path>
-                        <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
-                      </svg>
-                    </div>
-                    <div>
-                      <div class="feature-title">Günlük Görevler</div>
-                      <p class="feature-desc">Önceliklerinizi sıralayın, tamamladıkça ilerlemenizi görün.</p>
-                    </div>
-                  </div>
-
-                  <div class="feature-item">
-                    <div class="feature-icon" aria-hidden="true">
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                      </svg>
-                    </div>
-                    <div>
-                      <div class="feature-title">İstatistikler &amp; Gizlilik</div>
-                      <p class="feature-desc">Gelişiminizi sade grafiklerle izleyin; verileriniz size özeldir.</p>
-                    </div>
+                  <div class="mock-card" style="text-align:center; padding:10px 8px;">
+                    <span class="mock-card-title">Haftalık Çalışma Dağılımı</span>
+                    <span class="mock-card-sub">Ders başına sürelerin burada grafik olur.</span>
                   </div>
                 </div>
               </div>
+              <div class="sketch-caption">Reklamsız İstatistik görünümü</div>
+            </div>
+            <div class="face-shade"></div>
+          </div>
+        </article>
 
+        <!-- ================================================================
+             LEAF 6:
+             FRONT = Spread 6 Right (Pomodoro Açıklama)
+             BACK  = Spread 7 Left  (Ezber Kartları Sketch — Reklamsız)
+             ================================================================ -->
+        <article class="leaf" id="leaf-6" style="z-index: 11;">
+          <div class="face face-front paper-face">
+            <div class="paper-pad">
+              <div class="page-header">
+                <span class="chapter-tag">BÖLÜM V • ODAK</span>
+                <span class="date-stamp">Pomodoro</span>
+              </div>
+              <div class="page-body">
+                <h2 class="page-heading">Zamanı <span class="page-heading-italic">Çalıştır</span></h2>
+                <p class="page-copy">
+                  İster klasik 25 dakika çalışma – 5 dakika mola ritmiyle <strong>Geri Sayım</strong> kur, ister <strong>İleri Sayım</strong> kronometresini açıp kesintisiz çalış. Her seansın doğrudan seçtiğin derse ve istatistiklerine yazılsın.
+                </p>
+                <ul class="feature-bullets">
+                  <li>Opsiyonel ders seçimiyle hangi derse ne kadar çalıştığını kaydet</li>
+                  <li>Çalışma ve mola sürelerini kendi temposuna göre özelleştir</li>
+                  <li>Sık kullandığın düzenleri <strong>Hazır Ayarlarım (preset)</strong> olarak sakla</li>
+                </ul>
+                <p class="page-quote">“Dakikalarını nereye verdiğini bilen, hedefine herkesten önce varır.”</p>
+              </div>
               <div class="page-footer">
-                <span>Özellikler</span>
+                <span>Odak &amp; Kronometre</span>
+                <span class="page-num">07</span>
+              </div>
+            </div>
+            <div class="face-shade"></div>
+          </div>
+
+          <!-- SPREAD 7 LEFT: EZBER KARTLARI SKETCH -->
+          <div class="face face-back paper-face">
+            <div class="paper-pad">
+              <div class="page-header">
+                <span class="chapter-tag">EKRAN ESKİZİ</span>
+                <span class="date-stamp">Ezber Kartları</span>
+              </div>
+              <div class="sketch-wrap">
+                <div class="phone-sketch" aria-hidden="true">
+                  <div class="phone-notch"></div>
+                  <div class="mock-topbar">
+                    <span>← Ezber Kartları</span>
+                    <span class="mock-badge">Premium</span>
+                  </div>
+                  <div class="mock-btn">🎓 Çalışmaya Başla (1 kart)</div>
+                  <div class="mock-card" style="gap:7px; padding:11px 10px;">
+                    <span class="mock-card-title" style="font-size:11px;">Ünlü Düşmesi Nedir?</span>
+                    <span class="mock-card-sub" style="font-style:italic; border-top:1px dashed #dfd4c2; padding-top:5px;">
+                      İki heceli sözcüklerde ünlüyle başlayan ek geldiğinde ikinci hecedeki dar ünlünün düşmesi.
+                    </span>
+                    <div class="mock-pill-row" style="justify-content:space-between; margin-top:2px;">
+                      <span class="mock-pill">Genel</span>
+                      <span style="font-size:8px; font-weight:600; color:#4a4036;">✓ 0 &nbsp; ✕ 0</span>
+                    </div>
+                  </div>
+                  <div class="mock-card" style="align-items:flex-end; background:transparent; border:none; padding:2px 0;">
+                    <span class="mock-pill is-accent" style="font-size:10px; padding:4px 9px;">+ Yeni Kart Ekle</span>
+                  </div>
+                </div>
+              </div>
+              <div class="sketch-caption">Reklamsız Ezber Kartları görünümü</div>
+            </div>
+            <div class="face-shade"></div>
+          </div>
+        </article>
+
+        <!-- ================================================================
+             LEAF 5:
+             FRONT = Spread 5 Right (Deneme & Soru Kumbarası Açıklama)
+             BACK  = Spread 6 Left  (Pomodoro Sketch — Reklamsız)
+             ================================================================ -->
+        <article class="leaf" id="leaf-5" style="z-index: 10;">
+          <div class="face face-front paper-face">
+            <div class="paper-pad">
+              <div class="page-header">
+                <span class="chapter-tag">BÖLÜM IV • PRATİK</span>
+                <span class="date-stamp">Deneme &amp; Kumbara</span>
+              </div>
+              <div class="page-body">
+                <h2 class="page-heading">Hataları <span class="page-heading-italic">Nete Çevir</span></h2>
+                <p class="page-copy">
+                  Branş denemelerinde kaynak, doğru ve yanlış sayını gir; kaç yanlışın bir doğruyu götüreceğini sen belirle, netin otomatik hesaplansın. Takıldığın soruları ise <strong>Soru Kumbarası</strong>'nda biriktir.
+                </p>
+                <ul class="feature-bullets">
+                  <li>Tarih, kaynak ve net kaydıyla ders bazlı deneme gelişimi</li>
+                  <li>Kamera veya galeriden soru fotoğrafı ekleyip ders filtresiyle arama</li>
+                  <li>Tek dokunuşla seçtiğin soruların PDF çıktısını alma</li>
+                </ul>
+                <p class="page-quote">“Bugün kumbarana attığın soru, sınav günü en güvendiğin dostundur.”</p>
+              </div>
+              <div class="page-footer">
+                <span>Denemeler &amp; Soru Kumbarası</span>
+                <span class="page-num">06</span>
+              </div>
+            </div>
+            <div class="face-shade"></div>
+          </div>
+
+          <!-- SPREAD 6 LEFT: POMODORO SKETCH -->
+          <div class="face face-back paper-face">
+            <div class="paper-pad">
+              <div class="page-header">
+                <span class="chapter-tag">EKRAN ESKİZİ</span>
+                <span class="date-stamp">Pomodoro</span>
+              </div>
+              <div class="sketch-wrap">
+                <div class="phone-sketch" aria-hidden="true">
+                  <div class="phone-notch"></div>
+                  <div class="mock-topbar">
+                    <span>← Pomodoro</span>
+                    <span class="mock-badge">Premium</span>
+                  </div>
+                  <div class="mock-tabs">
+                    <div class="mock-tab is-on">Geri Sayım</div>
+                    <div class="mock-tab">İleri Sayım</div>
+                  </div>
+                  <div class="mock-input">
+                    <span>Ders (opsiyonel)</span>
+                    <strong style="color:#2f261e;">Türkçe ▾</strong>
+                  </div>
+                  <div class="mock-circle-timer">
+                    <b>25:00</b>
+                    <span>Hedef: 25dk</span>
+                  </div>
+                  <div class="mock-pill-row" style="justify-content:center;">
+                    <span class="mock-pill">Süre: 25dk</span>
+                    <span class="mock-pill">Mola: 5dk</span>
+                  </div>
+                  <div class="mock-btn">▶ Başlat</div>
+                  <div class="mock-card" style="padding:6px 8px;">
+                    <span class="mock-card-sub" style="font-weight:600;">📌 Hazır Ayarlarım</span>
+                  </div>
+                </div>
+              </div>
+              <div class="sketch-caption">Reklamsız Pomodoro görünümü</div>
+            </div>
+            <div class="face-shade"></div>
+          </div>
+        </article>
+
+        <!-- ================================================================
+             LEAF 4:
+             FRONT = Spread 4 Right (Konu & Video Takip Açıklama)
+             BACK  = Spread 5 Left  (Branş Deneme & Soru Kumbarası Sketch)
+             ================================================================ -->
+        <article class="leaf" id="leaf-4" style="z-index: 9;">
+          <div class="face face-front paper-face">
+            <div class="paper-pad">
+              <div class="page-header">
+                <span class="chapter-tag">BÖLÜM III • DERSLER</span>
+                <span class="date-stamp">Konu &amp; Video</span>
+              </div>
+              <div class="page-body">
+                <h2 class="page-heading">Konuları <span class="page-heading-italic">Tek Tek Fethet</span></h2>
+                <p class="page-copy">
+                  Her ders için kendi konu listeni oluştur. Hangi kitaptan kaçıncı turu bitirdiğini işaretle; <strong>Video Çizelgesi</strong>'nde izleme yüzdesini kaydırarak ilerlemeni canlı olarak takip et.
+                </p>
+                <ul class="feature-bullets">
+                  <li><strong>Türkçe, Coğrafya</strong> ve eklediğin tüm dersler için özel başlıklar</li>
+                  <li>Her konuya 1. Kaynak, 2. Kaynak ve sınırsız ek kaynak tanımlama</li>
+                  <li>Video ilerleme çubuğu (%) ve doğrudan ders bağlantısı (+ Link) ekleme</li>
+                </ul>
+                <p class="page-quote">“Büyük başarılar, işaretlenmiş küçük kutucukların toplamıdır.”</p>
+              </div>
+              <div class="page-footer">
+                <span>Konu &amp; Video Çizelgesi</span>
                 <span class="page-num">05</span>
               </div>
             </div>
             <div class="face-shade"></div>
           </div>
 
-          <div class="face face-back paper-face ruled-bg">
-            <div class="paper-pad" style="justify-content:center;">
-              <p class="page-quote">“Kağıdın dinginliği, cebindeki modern planlayıcıda yaşar.”</p>
+          <!-- SPREAD 5 LEFT: BRANŞ DENEME & SORU KUMBARASI SKETCH -->
+          <div class="face face-back paper-face">
+            <div class="paper-pad">
+              <div class="page-header">
+                <span class="chapter-tag">EKRAN ESKİZİ</span>
+                <span class="date-stamp">Deneme &amp; Kumbara</span>
+              </div>
+              <div class="sketch-wrap">
+                <div class="phone-sketch" aria-hidden="true">
+                  <div class="phone-notch"></div>
+                  <div class="mock-topbar">
+                    <span>← Branş Deneme</span>
+                    <span class="mock-pdf">PDF</span>
+                  </div>
+                  <div class="mock-card is-tinted" style="gap:5px;">
+                    <span class="mock-card-title">Türkçe – Deneme Ekle</span>
+                    <div class="mock-input"><span>Tarih</span><span>25.12.2026</span></div>
+                    <div class="mock-input"><span>Kaynak (örn: Yargı…)</span></div>
+                    <div class="mock-grid-2">
+                      <div class="mock-input"><span>Doğru</span></div>
+                      <div class="mock-input"><span>Yanlış</span></div>
+                    </div>
+                    <div class="mock-input"><span>Yanlış kuralı</span><strong>4Y = 1D</strong></div>
+                    <span class="mock-card-sub" style="text-align:center;">* Net otomatik hesaplanır</span>
+                  </div>
+                  <div class="mock-card">
+                    <span class="mock-card-title">Soru Kumbarası</span>
+                    <div class="mock-pill-row">
+                      <span class="mock-pill is-accent">📷 Kamera</span>
+                      <span class="mock-pill">🖼 Galeri</span>
+                      <span class="mock-pill">Ders Filtresi</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="sketch-caption">Reklamsız Deneme &amp; Kumbara görünümü</div>
             </div>
             <div class="face-shade"></div>
           </div>
         </article>
 
         <!-- ================================================================
-             LEAF 3: BÖLÜM III • ODAK
+             LEAF 3:
+             FRONT = Spread 3 Right (Plan Defteri Açıklama)
+             BACK  = Spread 4 Left  (Konu & Video Takip Sketch — Reklamsız)
              ================================================================ -->
-        <article class="leaf" id="leaf-3" style="z-index: 3;">
+        <article class="leaf" id="leaf-3" style="z-index: 8;">
           <div class="face face-front paper-face">
             <div class="paper-pad">
               <div class="page-header">
-                <span class="chapter-tag">BÖLÜM III • ODAK</span>
-                <span class="date-stamp">Derin Çalışma</span>
+                <span class="chapter-tag">BÖLÜM II • PLAN DEFTERİ</span>
+                <span class="date-stamp">Aylık &amp; Haftalık</span>
               </div>
-
               <div class="page-body">
-                <h2 class="page-heading">3. Hedeflerine <span class="page-heading-italic">Odaklan</span></h2>
+                <h2 class="page-heading">Büyük Resmi <span class="page-heading-italic">Satırlara Dök</span></h2>
                 <p class="page-copy">
-                  Gürültüyü sustur. Zihnindeki karmaşayı bir kenara bırak ve seni gerçekten heyecanlandıran o tek şeye odaklan. Başarı, dikkatin disiplinidir.
+                  Aklındaki hedefleri sadece düşünerek değil, yazarak somutlaştır. <strong>Aylık Plan</strong> sayfasında genel yönünü belirle; <strong>Haftalık Planlayıcı</strong> ile Pazartesiden Cumaya her gününü dengeli bir akışa oturt.
                 </p>
-
-                <div class="focus-card" aria-hidden="true">
-                  <span class="focus-caption">Odak Seansı</span>
-                  <div class="focus-timer">25 : 00</div>
-                  <svg width="88" height="4" viewBox="0 0 88 4">
-                    <line x1="0" y1="2" x2="88" y2="2" stroke="rgba(140,109,59,0.22)" stroke-width="2" stroke-linecap="round"/>
-                    <line x1="0" y1="2" x2="58" y2="2" stroke="#8c6d3b" stroke-width="2" stroke-linecap="round"/>
-                  </svg>
-                </div>
+                <ul class="feature-bullets">
+                  <li>Ay değiştirdikçe kendi hedeflerini özgürce yazıp kaydet</li>
+                  <li><strong>21 Ara – 27 Ara</strong> gibi haftalık bloklarla gün gün program kur</li>
+                  <li>Klasik kâğıt ajanda ferahlığı, her an cebinde taşıma kolaylığı</li>
+                </ul>
+                <p class="page-quote">“Zihnin fikir üretmek içindir, onları saklamak için değil.”</p>
               </div>
-
               <div class="page-footer">
-                <span>Bölüm III</span>
+                <span>Aylık &amp; Haftalık Planlayıcı</span>
                 <span class="page-num">04</span>
               </div>
             </div>
             <div class="face-shade"></div>
           </div>
 
-          <div class="face face-back paper-face ruled-bg">
-            <div class="paper-pad" style="justify-content:center;">
-              <span class="chapter-tag" style="margin-bottom:10px;">Notlar</span>
-              <p class="page-quote">“Az şey yap, ama hakkını vererek yap.”</p>
+          <!-- SPREAD 4 LEFT: KONU & VİDEO TAKİP SKETCH -->
+          <div class="face face-back paper-face">
+            <div class="paper-pad">
+              <div class="page-header">
+                <span class="chapter-tag">EKRAN ESKİZİ</span>
+                <span class="date-stamp">Konu &amp; Video</span>
+              </div>
+              <div class="sketch-wrap">
+                <div class="phone-sketch" aria-hidden="true">
+                  <div class="phone-notch"></div>
+                  <div class="mock-topbar">
+                    <span>← Konu Takip</span>
+                    <span style="font-weight:700;">+</span>
+                  </div>
+                  <div class="mock-card" style="gap:6px;">
+                    <div class="mock-subject-row"><span class="mock-avatar">T</span><span>Türkçe</span></div>
+                    <div class="mock-subject-row"><span class="mock-avatar" style="background:#e6e8f4;color:#3d4482;">C</span><span>Coğrafya</span></div>
+                  </div>
+                  <div class="mock-tabs">
+                    <div class="mock-tab is-on">Konu Çizelgesi</div>
+                    <div class="mock-tab">Video Çizelgesi</div>
+                  </div>
+                  <div class="mock-card" style="gap:6px;">
+                    <div style="display:flex; justify-content:space-between; font-size:8.5px; font-weight:600;">
+                      <span>1. Ses Bilgisi</span><span style="color:var(--accent-warm);">1 / 2</span>
+                    </div>
+                    <div class="mock-progress"><i style="width:50%;"></i></div>
+                    <div class="mock-pill-row">
+                      <span class="mock-pill is-green">✓ 1. Kaynak</span>
+                      <span class="mock-pill">○ 2. Kaynak</span>
+                      <span class="mock-pill">+ Kaynak</span>
+                    </div>
+                  </div>
+                  <div class="mock-card" style="gap:5px;">
+                    <div style="display:flex; justify-content:space-between; font-size:8px; font-weight:600;">
+                      <span>Video İlerlemesi</span><span style="color:var(--accent-warm);">%70</span>
+                    </div>
+                    <div class="mock-progress"><i style="width:70%;"></i></div>
+                    <div class="mock-pill-row"><span class="mock-pill">+ Link</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="sketch-caption">Reklamsız Konu &amp; Video görünümü</div>
             </div>
             <div class="face-shade"></div>
           </div>
         </article>
 
         <!-- ================================================================
-             LEAF 2: BÖLÜM II • DÜZEN
+             LEAF 2:
+             FRONT = Spread 2 Right (Takvim & Ana Ekran Açıklama)
+             BACK  = Spread 3 Left  (Plan Defteri Sketch — Reklamsız)
              ================================================================ -->
-        <article class="leaf" id="leaf-2" style="z-index: 4;">
+        <article class="leaf" id="leaf-2" style="z-index: 7;">
           <div class="face face-front paper-face">
             <div class="paper-pad">
               <div class="page-header">
-                <span class="chapter-tag">BÖLÜM II • DÜZEN</span>
-                <span class="date-stamp">Günlük Akış</span>
+                <span class="chapter-tag">BÖLÜM I • TAKVİM</span>
+                <span class="date-stamp">Başlangıç</span>
               </div>
-
               <div class="page-body">
-                <h2 class="page-heading">2. Kaosu <span class="page-heading-italic">Düzene Sok</span></h2>
+                <h2 class="page-heading">Zamanı <span class="page-heading-italic">Kendi Lehine Yaz</span></h2>
                 <p class="page-copy">
-                  Hayat karmaşıktır ama kontrol edilebilir. Dağınık düşünceleri satırlara dök, önceliklerini belirle. Düzenin olduğu yerde huzur, huzurun olduğu yerde verim vardır.
+                  Her şey net bir başlangıçla başlar. Ana ekranda <strong>sınav tarihini</strong> ekle; tüm modüllerine tek dokunuşla ulaş. <strong>Takvim</strong> ekranında ister 2 haftalık, ister aylık görünümle gününü yönet.
                 </p>
-
-                <!-- Clean minimal checklist motif rendered in ink style -->
-                <div class="ink-checklist" aria-hidden="true">
-                  <div class="ink-check-item is-done">
-                    <span class="ink-box">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                        <polyline points="20 6 9 17 4 12"></polyline>
-                      </svg>
-                    </span>
-                    <span>Günün ilk üç önceliğini belirle</span>
-                  </div>
-                  <div class="ink-check-item is-done">
-                    <span class="ink-box">
-                      <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                        <polyline points="20 6 9 17 4 12"></polyline>
-                      </svg>
-                    </span>
-                    <span>Haftalık ders programını gözden geçir</span>
-                  </div>
-                  <div class="ink-check-item">
-                    <span class="ink-box"></span>
-                    <span>Akşam kısa bir değerlendirme notu yaz</span>
-                  </div>
-                </div>
+                <ul class="feature-bullets">
+                  <li>Sınav tarihi ekleme ve geri sayım alanı</li>
+                  <li><strong>2 Hafta</strong> / Aylık esnek takvim görünümü</li>
+                  <li>Seçtiğin güne özel görev ekleme ve günlük takip</li>
+                </ul>
+                <p class="page-quote">“Planlanmamış bir gelecek, başkalarının temposunda savrulmaktır.”</p>
               </div>
-
               <div class="page-footer">
-                <span>Bölüm II</span>
+                <span>Ana Ekran &amp; Takvim</span>
                 <span class="page-num">03</span>
               </div>
             </div>
             <div class="face-shade"></div>
           </div>
 
-          <div class="face face-back paper-face ruled-bg">
-            <div class="paper-pad" style="justify-content:center;">
-              <span class="chapter-tag" style="margin-bottom:10px;">Hatırlatma</span>
-              <p class="page-quote">“Zihnin fikir üretmek içindir, onları saklamak için değil.”</p>
+          <!-- SPREAD 3 LEFT: PLAN DEFTERİ SKETCH -->
+          <div class="face face-back paper-face">
+            <div class="paper-pad">
+              <div class="page-header">
+                <span class="chapter-tag">EKRAN ESKİZİ</span>
+                <span class="date-stamp">Plan Defteri</span>
+              </div>
+              <div class="sketch-wrap">
+                <div class="phone-sketch" aria-hidden="true">
+                  <div class="phone-notch"></div>
+                  <div class="mock-topbar">
+                    <span>← Plan Defteri</span>
+                    <span class="mock-badge">Premium</span>
+                  </div>
+                  <div class="mock-tabs">
+                    <div class="mock-tab">Aylık Plan</div>
+                    <div class="mock-tab is-on">Haftalık Planlayıcı</div>
+                  </div>
+                  <div class="mock-card is-tinted" style="text-align:center; padding:6px;">
+                    <span class="mock-card-title">21 Ara – 27 Ara</span>
+                    <span class="mock-card-sub">Aylık: “Bu ay için planlarını, hedeflerini yaz…”</span>
+                  </div>
+                  <div class="mock-day-box">Pazartesi <span>Görev ekle…</span></div>
+                  <div class="mock-day-box">Salı <span>Görev ekle…</span></div>
+                  <div class="mock-day-box">Çarşamba <span>Görev ekle…</span></div>
+                  <div class="mock-day-box">Perşembe <span>Görev ekle…</span></div>
+                  <div class="mock-day-box">Cuma <span>Görev ekle…</span></div>
+                  <div class="mock-btn">Kaydet</div>
+                </div>
+              </div>
+              <div class="sketch-caption">Reklamsız Plan Defteri görünümü</div>
             </div>
             <div class="face-shade"></div>
           </div>
         </article>
 
         <!-- ================================================================
-             LEAF 1: BÖLÜM I • GELECEK
+             LEAF 1:
+             FRONT = Spread 1 Right (Ön Söz)
+             BACK  = Spread 2 Left  (Ana Ekran & Takvim Sketch — Reklamsız)
              ================================================================ -->
-        <article class="leaf" id="leaf-1" style="z-index: 5;">
+        <article class="leaf" id="leaf-1" style="z-index: 6;">
           <div class="face face-front paper-face">
             <div class="paper-pad">
               <div class="page-header">
-                <span class="chapter-tag">BÖLÜM I • GELECEK</span>
-                <span class="date-stamp">Başlangıç</span>
+                <span class="chapter-tag">ÖN SÖZ</span>
+                <span class="date-stamp">Giriş</span>
               </div>
-
               <div class="page-body">
-                <h2 class="page-heading">1. Geleceği <span class="page-heading-italic">Planla</span></h2>
-                <p class="page-quote">
-                  “Zaman akıp giderken dümende sen ol. Yarınını bugünden hayal et, adımlarını bugünden belirle. Unutma; planlanmamış bir gelecek, başkalarının rüyasıdır.”
+                <h2 class="page-heading">Bu Defter <span class="page-heading-italic">Senin İçin</span></h2>
+                <p class="page-copy">
+                  Bazı günler yapılacaklar birikir, zihin dağılır ve nereden başlayacağını bilemezsin. <strong>Plan Defterim</strong>, kağıdın o sakinleştirici düzenini cebindeki akıllı araçlarla bir araya getirmek için doğdu.
                 </p>
-
-                <!-- Subtle minimalist ruled planner motif -->
-                <div class="planner-motif" aria-hidden="true">
-                  <div class="planner-row">
-                    <span class="planner-time">09:00</span>
-                    <span>Haftalık hedeflerin yazılması</span>
-                  </div>
-                  <div class="planner-row">
-                    <span class="planner-time">11:30</span>
-                    <span>Derin çalışma ve odak bloğu</span>
-                  </div>
-                  <div class="planner-row">
-                    <span class="planner-time">16:00</span>
-                    <span>İlerleme takibi ve notlar</span>
-                  </div>
-                </div>
+                <p class="page-copy">
+                  Sayfaları çevirdikçe sol tarafta uygulamanın sade ekran eskizlerini, sağ tarafta ise her bir aracın çalışma hayatını nasıl kolaylaştırdığını göreceksin.
+                </p>
+                <p class="page-quote">“Hayatını başkalarının temposuna göre değil, kendi satırlarına göre yaz.”</p>
               </div>
-
               <div class="page-footer">
-                <span>Bölüm I</span>
+                <span>Plan Defterim</span>
                 <span class="page-num">02</span>
               </div>
             </div>
             <div class="face-shade"></div>
           </div>
 
-          <div class="face face-back paper-face ruled-bg">
-            <div class="paper-pad" style="justify-content:center;">
-              <span class="chapter-tag" style="margin-bottom:10px;">İlk Adım</span>
-              <p class="page-quote">“Bir yılı planlamak için tohum ek; bir hayatı planlamak için yönünü çiz.”</p>
+          <!-- SPREAD 2 LEFT: ANA EKRAN & TAKVİM SKETCH -->
+          <div class="face face-back paper-face">
+            <div class="paper-pad">
+              <div class="page-header">
+                <span class="chapter-tag">EKRAN ESKİZİ</span>
+                <span class="date-stamp">Ana Ekran &amp; Takvim</span>
+              </div>
+              <div class="sketch-wrap">
+                <div class="phone-sketch" aria-hidden="true">
+                  <div class="phone-notch"></div>
+                  <div class="mock-topbar">
+                    <span>Plan Defterim</span>
+                    <span>⚙</span>
+                  </div>
+                  <div class="mock-card is-tinted" style="flex-direction:row; justify-content:space-between; align-items:center;">
+                    <span class="mock-card-title">📅 Sınav tarihi ekle</span>
+                    <span style="font-weight:700; color:var(--accent-warm);">+</span>
+                  </div>
+                  <div class="mock-card" style="gap:5px;">
+                    <div style="display:flex; justify-content:space-between; font-size:8px; font-weight:600;">
+                      <span>‹ Aralık 2026 ›</span>
+                      <span class="mock-pill" style="padding:1px 5px; font-size:6.5px;">2 Hafta</span>
+                    </div>
+                    <div class="mock-grid-7">
+                      <span class="mock-cal-h">Paz</span><span class="mock-cal-h">Pzt</span><span class="mock-cal-h">Sal</span><span class="mock-cal-h">Çar</span><span class="mock-cal-h">Per</span><span class="mock-cal-h">Cum</span><span class="mock-cal-h">Cmt</span>
+                      <span class="mock-cal-d is-dim">29</span><span class="mock-cal-d is-dim">30</span><span class="mock-cal-d">1</span><span class="mock-cal-d">2</span><span class="mock-cal-d">3</span><span class="mock-cal-d">4</span><span class="mock-cal-d">5</span>
+                      <span class="mock-cal-d">20</span><span class="mock-cal-d">21</span><span class="mock-cal-d">22</span><span class="mock-cal-d">23</span><span class="mock-cal-d">24</span><span class="mock-cal-d is-today">25</span><span class="mock-cal-d">26</span>
+                    </div>
+                  </div>
+                  <div class="mock-grid-2">
+                    <div class="mock-card"><span class="mock-card-title">Dersler</span><span class="mock-card-sub">Konu takip</span></div>
+                    <div class="mock-card"><span class="mock-card-title">Pomodoro</span><span class="mock-card-sub">Süre takibi</span></div>
+                    <div class="mock-card"><span class="mock-card-title">Kumbara</span><span class="mock-card-sub">Soru arşivi</span></div>
+                    <div class="mock-card"><span class="mock-card-title">Kartlar</span><span class="mock-card-sub">Hızlı tekrar</span></div>
+                  </div>
+                </div>
+              </div>
+              <div class="sketch-caption">Reklamsız Ana Ekran &amp; Takvim görünümü</div>
             </div>
             <div class="face-shade"></div>
           </div>
@@ -1379,19 +1369,16 @@
 
         <!-- ================================================================
              LEAF 0: HARDCOVER FRONT COVER
+             BACK  = Spread 1 Left (Ex-Libris)
              ================================================================ -->
-        <article class="leaf" id="leaf-0" style="z-index: 6;">
+        <article class="leaf" id="leaf-0" style="z-index: 5;">
           <div class="face face-front cover-front">
             <div class="cover-hinge"></div>
             <div class="cover-frame"></div>
-
             <div class="cover-content">
-              <span class="cover-kicker">Kişisel Planlayıcı &amp; Günlük</span>
-
+              <span class="cover-kicker">Kişisel Planlayıcı &amp; Sınav Defteri</span>
               <div class="cover-title-group">
                 <h1 class="cover-title">Plan<br />Defterim</h1>
-
-                <!-- Delicate gold ornament divider -->
                 <svg class="cover-ornament" viewBox="0 0 120 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                   <line x1="0" y1="8" x2="46" y2="8" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.7" />
                   <path d="M60 2L66 8L60 14L54 8L60 2Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.25" />
@@ -1399,13 +1386,10 @@
                   <circle cx="72" cy="8" r="1.4" fill="currentColor" />
                   <line x1="74" y1="8" x2="120" y2="8" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.7" />
                 </svg>
-
                 <p class="cover-subtitle">Hayatını Yaz</p>
               </div>
-
               <span class="cover-author">Burhan Cengiz</span>
             </div>
-
             <div class="face-shade"></div>
           </div>
 
@@ -1415,7 +1399,7 @@
               <div class="ex-libris-title">Hayatını Yaz</div>
               <div class="ex-libris-line"></div>
               <p class="ex-libris-note">
-                Düşüncelerini satırlara dök, hedeflerini görünür kıl.
+                “Düşüncelerini satırlara dök, hedeflerini görünür kıl. Bu defterin her sayfası senin hikâyen için açılıyor.”
               </p>
             </div>
             <div class="face-shade"></div>
@@ -1426,19 +1410,20 @@
     </div>
   </main>
 
-  <section class="closing-screen"><div class="closing-inner">
-    <div class="closing-kicker">Şimdi sıra sende</div>
-    <h2 class="closing-title">Yeni sayfan<br>bugün başlasın.</h2>
-    <p class="closing-copy">Hayatını başkalarının temposuna göre değil, kendi hedeflerine göre şekillendir. Plan Defterim ile kendi yolunu çiz.</p>
-    <a class="closing-link" href="mailto:iletisim@burhancengiz.com?subject=Plan%20Defterim">Plan Defterim'i keşfet ↗</a>
-  </div></section>
+  <section class="closing-screen">
+    <div class="closing-inner">
+      <div class="closing-kicker">Şimdi sıra sende</div>
+      <h2 class="closing-title">Yeni sayfan<br>bugün başlasın.</h2>
+      <p class="closing-copy">Sınav tarihini ekle, konularını işaretle, süreni başlat ve gelişimini gör. Plan Defterim ile kendi yolunu çiz.</p>
+      <a class="closing-link" href="mailto:iletisim@burhancengiz.com?subject=Plan%20Defterim">Plan Defterim'i keşfet ↗</a>
+    </div>
+  </section>
   <footer class="copyright-footer">PLAN DEFTERİM · BURHAN CENGİZ · © 2026</footer>
 
   <script>
     (function () {
       'use strict';
 
-      // DOM Elements
       const scrollTrack = document.getElementById('scrollTrack');
       const bookWrapper = document.getElementById('bookWrapper');
       const bookShadow = document.getElementById('bookShadow');
@@ -1450,88 +1435,83 @@
       const railFill = document.getElementById('railFill');
       const railLabel = document.getElementById('railLabel');
 
-      // Leaves that turn (Leaf 0 = Cover, Leaf 1..4 = Inner spreads; Leaf 5 rests as base)
       const leaves = [
         document.getElementById('leaf-0'),
         document.getElementById('leaf-1'),
         document.getElementById('leaf-2'),
         document.getElementById('leaf-3'),
         document.getElementById('leaf-4'),
-        document.getElementById('leaf-5')
+        document.getElementById('leaf-5'),
+        document.getElementById('leaf-6'),
+        document.getElementById('leaf-7'),
+        document.getElementById('leaf-8')
       ];
 
-      const totalTurns = 5; // 5 flipping leaves reveal 6 distinct views (Cover + 5 spreads)
-      const coverHold = 0.16; // Keep the complete cover visible before the first turn
-      const labels = ['Kapak', 'Gelecek', 'Düzen', 'Odak', 'Özellikler', 'Sonsöz'];
+      const totalTurns = 8;
+      const totalViews = leaves.length;
+      const coverHold = 0.10;
+      const labels = [
+        'Kapak',
+        'Ön Söz',
+        'Takvim',
+        'Plan Defteri',
+        'Dersler',
+        'Deneme',
+        'Pomodoro',
+        'Kartlar',
+        'İstatistik'
+      ];
 
       let targetProgress = 0;
       let currentProgress = 0;
       let isMobile = window.innerWidth < 768;
 
-      // Read raw vertical scroll progress [0..1]
       function updateTargetProgress() {
         const maxScroll = scrollTrack.offsetHeight - window.innerHeight;
-        if (maxScroll <= 0) {
-          targetProgress = 0;
-          return;
-        }
-        const raw = window.scrollY / maxScroll;
-        targetProgress = Math.max(0, Math.min(1, raw));
+        if (maxScroll <= 0) { targetProgress = 0; return; }
+        targetProgress = Math.max(0, Math.min(1, window.scrollY / maxScroll));
       }
 
-      // Smooth cubic ease for realistic paper inertia
       function easeInOutCubic(t) {
         return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       }
 
-      // Render a single animation frame
       function render() {
-        // Linear interpolation (damping) for silky scroll-to-flip feel
         currentProgress += (targetProgress - currentProgress) * 0.085;
         if (Math.abs(targetProgress - currentProgress) < 0.0001) {
           currentProgress = targetProgress;
         }
 
-        // Reserve the opening part of the scroll stage for viewing the closed cover.
         const turnProgress = Math.max(0, Math.min(1, (currentProgress - coverHold) / (1 - coverHold)));
 
-        // Update scroll hint visibility
         if (currentProgress > 0.025) {
           scrollHint.classList.add('is-hidden');
         } else {
           scrollHint.classList.remove('is-hidden');
         }
 
-        // Update vertical progress rail & page counter
         railFill.style.height = (turnProgress * 100).toFixed(2) + '%';
-        const activeIndex = Math.min(5, Math.floor(turnProgress * totalTurns + 0.00001));
-        pageCounter.textContent = String(activeIndex + 1).padStart(2, '0') + ' / 06';
+        const activeIndex = Math.min(totalViews - 1, Math.floor(turnProgress * totalTurns + 0.00001));
+        pageCounter.textContent = String(activeIndex + 1).padStart(2, '0') + ' / ' + String(totalViews).padStart(2, '0');
         railLabel.textContent = labels[activeIndex];
 
-        // On desktop, smoothly slide book to the right when it opens so the two-page spread stays centered
-        const openRatio = Math.min(1, turnProgress * 5);
+        const openRatio = Math.min(1, turnProgress * totalTurns);
         const easedOpen = easeInOutCubic(openRatio);
 
         if (!isMobile) {
           const halfPageWidth = bookWrapper.offsetWidth * 0.5;
           const shiftX = easedOpen * halfPageWidth;
-          // Subtle living tilt as user reads
           const tiltX = 2.5 - easedOpen * 3.5;
           bookWrapper.style.transform = `translateX(${shiftX.toFixed(2)}px) rotateX(${tiltX.toFixed(2)}deg)`;
-
-          // Fade in left board, spine & left paper stack as soon as cover opens
           leftBoard.style.opacity = easedOpen.toFixed(3);
           paperStackLeft.style.opacity = easedOpen.toFixed(3);
           bookSpine.style.opacity = easedOpen.toFixed(3);
-
-          // Cast shadow shifts subtly with the open spread
           bookShadow.style.transform = `translateZ(-26px) translateX(${(-easedOpen * halfPageWidth * 0.48).toFixed(1)}px) translateY(18px) scaleX(${(1 + easedOpen * 0.85).toFixed(3)})`;
         } else {
           bookWrapper.style.transform = `translateX(0px) rotateX(2deg)`;
           bookShadow.style.transform = `translateZ(-26px) translateY(16px)`;
         }
 
-        // Only the current physical leaf turns. Completed and future leaves stay still.
         const scaled = turnProgress * totalTurns;
         const activeTurn = Math.min(totalTurns - 1, Math.floor(scaled));
         const activeLocal = Math.max(0, Math.min(1, scaled - activeTurn));
@@ -1544,11 +1524,11 @@
           if (i < activeTurn) {
             localP = 1;
             angle = -180;
-            leaf.style.zIndex = String(10 + i);
+            leaf.style.zIndex = String(100 + i);
           } else if (i === activeTurn) {
             localP = activeLocal;
             angle = -180 * easeInOutCubic(activeLocal);
-            leaf.style.zIndex = '30';
+            leaf.style.zIndex = '80';
           } else {
             leaf.style.zIndex = String(20 - i);
           }
@@ -1567,14 +1547,12 @@
         requestAnimationFrame(render);
       }
 
-      // Listeners
       window.addEventListener('scroll', updateTargetProgress, { passive: true });
       window.addEventListener('resize', () => {
         isMobile = window.innerWidth < 768;
         updateTargetProgress();
       });
 
-      // Initialize
       updateTargetProgress();
       requestAnimationFrame(render);
     })();
